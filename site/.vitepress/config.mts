@@ -100,8 +100,8 @@ export default defineConfig({
   },
   locales: {
     root: { label: 'English', lang: 'en', title: 'Nenano', description: 'Byzantine music notation in MuseScore', themeConfig: theme('en') },
-    el: { label: 'Νέα Ελληνικά', lang: 'el', title: 'Nenano', description: 'Βυζαντινή σημειογραφία στο MuseScore', themeConfig: theme('el') },
-    grc: { label: 'Ἀρχαία ἑλληνική', lang: 'grc', title: 'Nenano', description: 'Ἡ βυζαντινὴ παρασημαντικὴ ἐν τῷ MuseScore', themeConfig: theme('grc') },
+    el: { label: 'Νέα Ελληνικά', lang: 'el', title: 'Νενανώ', description: 'Βυζαντινή Παρασημαντική στο MuseScore', themeConfig: theme('el') },
+    grc: { label: 'Ἀρχαία ἑλληνική', lang: 'grc', title: 'Νενανῶ', description: 'Ἡ βυζαντινὴ παρασημαντικὴ ἐν τῷ MuseScore', themeConfig: theme('grc') },
     ro: { label: 'Română', lang: 'ro', title: 'Nenano', description: 'Notație bizantină în MuseScore', themeConfig: theme('ro') },
   },
 })
