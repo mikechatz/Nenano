@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nenano">
+<meta name="theme-color" content="#1e1e22">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/icon-192.png">
+<title>Nenano</title>
+<!-- Nenano 1.0 (build 0.1.3.cla) — the remote palette. The palettes come from the plugin (byz-remote-pal.json),
+     as in its window; a tap is handed to the plugin, which writes it into the score. Touch and mouse. GPL-3.0. -->
+<style>
+:root { --bg: #f5f5f6; --panel: #ffffff; --text: #111132; --muted: #6b6b80; --line: #d4d6da; --hover: #dde8f5;
+        --accent: #3f86d6; --mart: #e8d9b5; --snap: #cfe3cf; --del: #efc9c4; --cell: 64px; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1e1e22; --panel: #2a2a2e; --text: #ebebeb; --muted: #a0a0aa; --line: #45454b; --hover: #34404f;
+          --accent: #2093fe; --mart: #5a4e33; --snap: #3b5a3b; --del: #6a3a35; }
+}
+@media (min-width: 700px) { :root { --cell: 74px; } }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+button { font: inherit; color: inherit; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+header { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: calc(6px + env(safe-area-inset-top)) 8px 0; border-bottom: 1px solid var(--line); }
+.top { display: flex; align-items: center; gap: 8px; }
+.top .staff { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-size: 13px; }
+.tbtn { min-width: 48px; height: 40px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); font-size: 18px; }
+.tbtn:active { background: var(--hover); }
+.tabs { display: flex; gap: 4px; overflow-x: auto; padding: 6px 0 0; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; padding: 9px 14px; border: 1px solid var(--line); border-bottom: none; border-radius: 8px 8px 0 0; background: transparent; font-size: 14px; }
+.tab.on { background: var(--panel); font-weight: 600; border-color: var(--accent); }
+main { max-width: 1100px; margin: 0 auto; padding: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+.act { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 4px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); }
+.act:active { filter: brightness(0.9); }
+.act.martyria { background: var(--mart); } .act.snap { background: var(--snap); } .act.delete { background: var(--del); margin-left: 12px; }
+.act .ic { font-size: 20px; } .act canvas { display: block; }
+.sec { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin: 0 0 10px; overflow: hidden; }
+.sech { display: flex; align-items: center; width: 100%; gap: 8px; padding: 10px 12px; border: none; background: transparent; text-align: left; font-size: 14px; font-weight: 600; }
+.sech .ch { width: 14px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--cell), 1fr)); gap: 4px; padding: 0 8px 8px; }
+.cell { position: relative; height: var(--cell); padding: 0; border-radius: 8px; border: 1px solid var(--line); background: transparent; }
+.cell:hover { background: var(--hover); } .cell:active, .cell.flash { background: var(--hover); border-color: var(--accent); }
+.cell[disabled] { opacity: 0.28; cursor: default; }
+.cell canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cell .sm { position: absolute; right: 4px; bottom: 2px; font-size: 10px; color: var(--muted); pointer-events: none; }
+.cell.extra { border-style: dashed; font-size: 13px; color: var(--muted); }
+.hiddenlbl { grid-column: 1 / -1; font-size: 12px; color: var(--muted); padding: 4px 2px 0; }
+footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 8px; min-height: 44px;
+         padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--line); font-size: 13px; }
+.dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #999; }
+.dot.ok { background: #2fa84f; } .dot.wait { background: #e0a020; } .dot.bad { background: #d04030; }
+#status { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+#tip { position: fixed; left: 12px; right: 12px; bottom: calc(64px + env(safe-area-inset-bottom)); z-index: 9; padding: 10px 12px; border-radius: 10px;
+       background: var(--text); color: var(--bg); font-size: 14px; white-space: pre-line; display: none; }
+.form { display: flex; flex-direction: column; gap: 10px; padding: 4px 2px 12px; }
+.form .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.form .lbl { white-space: pre-line; } .form .lbl.b { font-weight: 600; } .form .lbl.dim { color: var(--muted); font-size: 14px; }
+.form .glyph { font-family: NeanesBN; line-height: 1.1; }
+.form .btn { min-height: 46px; padding: 6px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); display: inline-flex; align-items: center; gap: 8px; }
+.form .btn .ic { font-family: NeanesBN; font-size: 22px; }
+.form .btn:active, .form .tog:active { filter: brightness(0.9); }
+.form .tog { min-height: 46px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); display: inline-flex; align-items: center; gap: 10px; text-align: left; }
+.form .tog .box { flex: none; width: 24px; height: 24px; border: 2px solid var(--muted); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.form .tog.radio .box { border-radius: 50%; }
+.form .tog.on .box { background: var(--accent); border-color: var(--accent); color: #fff; }
+.form .tog.on:not(:has(.box)) { border-color: var(--accent); background: var(--hover); font-weight: 700; }
+.form select, .form input { min-height: 46px; font: inherit; font-size: 16px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; max-width: 100%; }
+.form .spin { display: inline-flex; align-items: center; gap: 6px; }
+.form .spin button { width: 46px; height: 46px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); font-size: 22px; }
+.form .spin .v { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
+.form .pick { display: flex; flex-direction: column; gap: 4px; }
+.form .row:has(> .pick), .form .row:has(> .row > .pick) { flex-direction: column; align-items: stretch; }
+.form .pick { flex: 1 1 100%; width: 100%; }
+.form .pick .cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; }
+.form .pick .cell { font-family: NeanesBN; font-size: 34px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.form .pick .cell.cur { border-color: var(--accent); background: var(--hover); }
+.form pre { margin: 0; padding: 8px; max-height: 50vh; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+            font: 12px/1.35 ui-monospace, Consolas, monospace; white-space: pre-wrap; user-select: text; -webkit-user-select: text; }
+[disabled] { opacity: 0.4; }
+#dlg { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: none; flex-direction: column; padding: calc(8px + env(safe-area-inset-top)) 10px calc(8px + env(safe-area-inset-bottom)); }
+#dlg.on { display: flex; }
+#dlg .dh { display: flex; align-items: center; gap: 8px; } #dlg .dh .tt { flex: 1; } #dlg .dh b { font-size: 17px; display: block; } #dlg .dh span { color: var(--muted); font-size: 14px; }
+#dlg .modes { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0; flex: none; }
+#dlg .modes button { flex: none; min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); }
+#dlg .modes button.on { border-color: var(--accent); background: var(--hover); font-weight: 600; }
+#dlg .tpls { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+#dlg .tpl { text-align: left; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); }
+#dlg .tpl.on { border-color: var(--text); background: var(--mart); }
+#dlg .tpl .g { font-family: NeanesBN; font-size: 36px; line-height: 1.2; display: block; }
+#dlg .df { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 8px; flex: none; }
+#dlg .df .sp { flex: 1; }
+.msg { margin: 40px auto; max-width: 520px; text-align: center; color: var(--muted); padding: 0 16px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="staff" id="staff">Nenano</div>
+    <button class="tbtn" id="undo" title="Undo">↶</button>
+    <button class="tbtn" id="redo" title="Redo">↷</button>
+  </div>
+  <div class="tabs" id="tabs"></div>
+</header>
+<main id="main"><div class="msg" id="msg">…</div></main>
+<div id="tip"></div>
+<div id="dlg"></div>
+<footer><span class="dot wait" id="dot"></span><span id="status">…</span></footer>
+<script>
+"use strict";
+var FONT = "NeanesBN";
+var qs = new URLSearchParams(location.search);
+var token = qs.get("t") || "";
+try { if (token) localStorage.setItem("byzToken", token); else token = localStorage.getItem("byzToken") || ""; } catch (e) {}
+var store = { get: function (k, d) { try { var v = localStorage.getItem("byz." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+              set: function (k, v) { try { localStorage.setItem("byz." + k, JSON.stringify(v)); } catch (e) {} } };
+var pal = null, palRev = -1, live = null, fontReady = false, lastOk = 0;
+var forms = null, formsRev = -1, renderLater = false;           // 0.1.1.cla: the plugin's other tabs
+var tabIdx = store.get("tab", 0), more = store.get("more", {}), closedSecs = store.get("closed", {});
+var pending = [];                                  // the taps sent and not yet done by the plugin
+var UI = { more: "More", less: "Less", create: "Create +", createAsk: "Beat count (a number):", undo: "Undo", redo: "Redo",
+           noLink: "Not connected to the computer. Is the remote palette still running there, and is this device on the same Wi-Fi?",
+           closed: "The plugin window is closed in MuseScore. Open it (it may stay minimised).",
+           token: "This link is not valid any more. Scan the QR code again (the plugin's Remote palette tab).",
+           waitPal: "Waiting for the plugin… Keep its window open in MuseScore.", sent: "Sent…" };
+function ui(k) { return (pal && pal.ui && pal.ui[k]) || UI[k]; }
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+
+// ---------------------------------------------------------------- the manifest (Add to Home Screen keeps the code)
+(function () { var l = document.createElement("link"); l.rel = "manifest"; l.href = "/manifest.webmanifest?t=" + encodeURIComponent(token); document.head.appendChild(l); })();
+
+// ---------------------------------------------------------------- glyphs: the font's own shaping, centred by their ink
+function cssColor(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#000"; }
+function drawGlyph(cv, text, o) {
+    var w = cv.clientWidth || o.w, h = cv.clientHeight || o.h, dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    var c = cv.getContext("2d");
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, w, h);
+    if (!text || !fontReady) return;
+    c.fillStyle = cssColor("--text");
+    c.textBaseline = "alphabetic";
+    var room = { w: w - (o.padX || 10), h: h - (o.padY || 16) }, size = o.size, m;
+    for (var k = 0; k < 2; k++) {
+        c.font = size + "px " + FONT;
+        m = c.measureText(text);
+        var iw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, ih = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+        var f = Math.min(1, iw > 0 ? room.w / iw : 1, ih > 0 ? room.h / ih : 1);
+        if (f >= 0.999) break;
+        size = Math.max(8, Math.floor(size * f));
+    }
+    var cy = o.cy !== undefined ? o.cy : (h - (o.small ? 8 : 0)) / 2;
+    c.fillText(text, w / 2 - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2, cy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+    if (o.letter) {                                 // the letter a φθορά carries: above, on the left
+        c.font = Math.round(o.size * 0.5) + "px " + FONT;
+        var lm = c.measureText(o.letter);
+        c.fillText(o.letter, 6 + lm.actualBoundingBoxLeft, 4 + lm.actualBoundingBoxAscent);
+    }
+}
+function redrawAll() {
+    var cs = document.querySelectorAll("canvas[data-g]");
+    for (var i = 0; i < cs.length; i++) {
+        var cv = cs[i];
+        drawGlyph(cv, cv.dataset.g, { size: +cv.dataset.size, letter: cv.dataset.l || "", small: cv.dataset.sm === "1", padX: +(cv.dataset.px || 10), padY: +(cv.dataset.py || 16) });
+    }
+}
+
+// ---------------------------------------------------------------- talking to the computer
+function send(cmd, node) {
+    if (node) { node.classList.add("flash"); setTimeout(function () { node.classList.remove("flash"); }, 220); }
+    if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {}
+    setStatus(ui("sent"), "wait");
+    fetch("/cmd", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t: token, cmds: [cmd] }) })
+        .then(function (r) { if (r.status === 403) throw { token: true }; return r.json(); })
+        .then(function (j) { if (j && j.seq) pending.push(j.seq); })
+        .catch(function (e) { setStatus(e && e.token ? ui("token") : ui("noLink"), "bad"); });
+}
+function setStatus(text, kind) { $("status").textContent = text; $("dot").className = "dot " + (kind || ""); }
+function poll() {
+    if (!token) { showMsg(UI.token); setStatus(UI.token, "bad"); return setTimeout(poll, 3000); }
+    fetch("/live?t=" + encodeURIComponent(token), { cache: "no-store" })
+        .then(function (r) { if (r.status === 403) throw { token: true }; return r.json(); })
+        .then(function (j) {
+            live = j; lastOk = Date.now();
+            var age = j.t ? j.now - j.t : 1e9;
+            if (age > 7000) { setStatus(ui("closed"), "bad"); if (!pal) showMsg(ui("waitPal")); }
+            else {
+                if (j.applied !== undefined && j.appliedSession === j.session) pending = pending.filter(function (s) { return s > j.applied; });
+                setStatus(j.status || "", pending.length ? "wait" : "ok");
+                if (j.palRev !== undefined && j.palRev !== palRev) loadPal(j.palRev);
+                if (j.formsRev && j.formsRev !== formsRev) loadForms(j.formsRev);
+            }
+            $("staff").textContent = j.staff || "Nenano";
+        })
+        .catch(function (e) { setStatus(e && e.token ? ui("token") : ui("noLink"), "bad"); if (e && e.token && !pal) showMsg(ui("token")); })
+        .then(function () { setTimeout(poll, document.hidden ? 2500 : 600); });
+}
+function loadPal(rev) {
+    fetch("/pal?t=" + encodeURIComponent(token), { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+        .then(function (p) { pal = p; palRev = rev; safeRender(); })
+        .catch(function () { if (!pal) showMsg(ui("waitPal")); });
+}
+function loadForms(rev) {
+    fetch("/forms?t=" + encodeURIComponent(token), { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+        .then(function (f) { forms = f; formsRev = rev; if (pal) safeRender(); })
+        .catch(function () {});
+}
+// not while a list or a field is open on the page: it is drawn again when that is done
+function safeRender() {
+    var a = document.activeElement;
+    if (a && (a.tagName === "SELECT" || a.tagName === "INPUT") && $("main").contains(a)) { renderLater = true; return; }
+    renderLater = false; var y = window.scrollY; render(); window.scrollTo(0, y);
+}
+document.addEventListener("focusout", function () { if (renderLater) setTimeout(safeRender, 50); });
+function allTabs() { return (pal ? pal.tabs : []).concat(forms ? forms.tabs : []); }
+// html from the plugin (martyria parts): only its text and sub, sup and br are kept
+function safeHtml(node, html) {
+    var doc = new DOMParser().parseFromString("<div>" + html + "</div>", "text/html");
+    (function copy(from, to) {
+        for (var c = from.firstChild; c; c = c.nextSibling) {
+            if (c.nodeType === 3) to.appendChild(document.createTextNode(c.nodeValue));
+            else if (c.nodeType === 1) {
+                var t = c.tagName.toLowerCase(), e = (t === "sub" || t === "sup" || t === "br") ? document.createElement(t) : document.createElement("span");
+                to.appendChild(e); copy(c, e);
+            }
+        }
+    })(doc.body.firstChild, node);
+    return node;
+}
+function ctl(it, v, node) { send({ a: "ctl", tab: currentTab().tab, p: it.p, kind: it.k, v: v === undefined ? 0 : v }, node); }
+function currentTab() { return allTabs()[tabIdx]; }
+function formItem(it) {
+    var e, b;
+    switch (it.k) {
+    case "row": e = el("div", "row"); it.items.forEach(function (x) { var n = formItem(x); if (n) e.appendChild(n); }); return e;
+    case "box": e = el("div", "form"); it.items.forEach(function (x) { var n = formItem(x); if (n) e.appendChild(n); }); return e;
+    case "label": return el("div", "lbl" + (it.b ? " b" : "") + (it.dim ? " dim" : ""), it.t);
+    case "glyph": e = el("span", "glyph", it.t); e.style.fontSize = Math.max(20, Math.min(60, it.size)) + "px"; return e;
+    case "html": e = safeHtml(el("span", "glyph"), it.t); e.style.fontSize = Math.max(20, Math.min(60, it.size)) + "px"; return e;
+    case "button":
+        b = el("button", "btn");
+        if (it.icon) { var ic = el("span", "ic"); if (it.iconHtml) safeHtml(ic, it.icon); else { ic.textContent = it.icon; ic.style.fontFamily = "inherit"; } b.appendChild(ic); }
+        b.appendChild(el("span", "", it.t));
+        if (!it.en) b.disabled = true;
+        tap(b, function () { ctl(it, 0, b); }, it.tip);
+        return b;
+    case "check": case "radio":
+        b = el("button", "tog " + it.k + (it.on ? " on" : ""));
+        b.appendChild(el("span", "box", it.on ? (it.k === "radio" ? "●" : "✓") : ""));
+        b.appendChild(el("span", "", it.t));
+        if (!it.en) b.disabled = true;
+        tap(b, function () { b.classList.toggle("on"); ctl(it, 0, b); });
+        return b;
+    case "combo":
+        e = el("select");
+        it.opts.forEach(function (o, i) { var op = el("option", "", (it.br.indexOf(i) >= 0 ? "═ " : "") + o); op.value = i; if (i === it.cur) op.selected = true; e.appendChild(op); });
+        if (!it.en) e.disabled = true;
+        e.onchange = function () { ctl(it, parseInt(e.value)); };
+        return e;
+    case "spin":
+        e = el("span", "spin");
+        var m = el("button", "", "−"), v = el("span", "v", it.t), p = el("button", "", "+");
+        if (!it.en || it.lo) m.disabled = true; if (!it.en || it.hi) p.disabled = true;
+        tap(m, function () { ctl(it, -1, m); }); tap(p, function () { ctl(it, 1, p); });
+        e.appendChild(m); e.appendChild(v); e.appendChild(p); return e;
+    case "pick":
+        e = el("div", "pick"); e.appendChild(el("div", "lbl b", it.t));
+        var cells = el("div", "cells");
+        it.g.forEach(function (g, i) {
+            var c = safeHtml(el("button", "cell" + (i === it.cur ? " cur" : "")), g);
+            if (it.tips[i]) c.title = it.tips[i];
+            tap(c, function () { ctl(it, i, c); }, it.tips[i]);
+            cells.appendChild(c);
+        });
+        e.appendChild(cells); return e;
+    case "field":
+        e = el("input"); e.value = it.t; e.placeholder = it.ph; e.readOnly = it.ro; if (!it.en) e.disabled = true;
+        if (!it.ro) e.onchange = function () { ctl(it, e.value); };
+        return e;
+    case "log": return el("pre", "", it.t);
+    }
+    return null;
+}
+// 0.1.2.cla: the dialog "Choose initial martyria", as in the window
+var dlgState = null;
+function openEchosDialog(d) {
+    dlgState = { d: d, mode: d.mode, pick: d.pick, opt: d.opt };
+    drawEchosDialog();
+    $("dlg").classList.add("on");
+}
+function drawEchosDialog() {
+    var st = dlgState, d = st.d, box = $("dlg"); box.innerHTML = "";
+    var h = el("div", "dh"), tt = el("div", "tt");
+    tt.appendChild(el("b", "", d.ui.title)); tt.appendChild(el("span", "", d.ui.hint)); h.appendChild(tt);
+    var x = el("button", "tbtn", "✕"); x.onclick = closeEchosDialog; h.appendChild(x); box.appendChild(h);
+    var ms = el("div", "modes");
+    d.modes.forEach(function (m) {
+        var b = el("button", m.n === st.mode ? "on" : "", ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧"][m.n - 1] + " " + m.name);
+        b.onclick = function () {
+            st.mode = m.n;
+            if (!m.t.some(function (t) { return t.id === st.pick; }) && m.t.length) st.pick = m.t[0].id;
+            drawEchosDialog();
+        };
+        ms.appendChild(b);
+    });
+    box.appendChild(ms);
+    var list = el("div", "tpls"), mode = d.modes[st.mode - 1], onNode = null;
+    mode.t.forEach(function (t) {
+        var b = el("button", "tpl" + (t.id === st.pick ? " on" : ""));
+        b.appendChild(el("span", "g", st.opt ? t.go : t.g)); b.appendChild(el("span", "", t.d));
+        b.onclick = function () { st.pick = t.id; drawEchosDialog(); };
+        b.ondblclick = function () { st.pick = t.id; acceptEchosDialog(); };
+        if (t.id === st.pick) onNode = b;
+        list.appendChild(b);
+    });
+    box.appendChild(list);
+    var f = el("div", "df");
+    var o = el("button", "tog" + (st.opt ? " on" : "")); o.style.cssText = "min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);display:inline-flex;align-items:center;gap:10px";
+    o.appendChild(el("span", "", st.opt ? "☑" : "☐")); o.appendChild(el("span", "", d.ui.opt));
+    o.onclick = function () { st.opt = !st.opt; drawEchosDialog(); };
+    f.appendChild(o); f.appendChild(el("span", "sp"));
+    var c = el("button", "act", d.ui.cancel); c.onclick = closeEchosDialog; f.appendChild(c);
+    var k = el("button", "act snap", d.ui.ok); k.onclick = acceptEchosDialog; f.appendChild(k);
+    box.appendChild(f);
+    if (onNode) onNode.scrollIntoView({ block: "nearest" });
+}
+function closeEchosDialog() { $("dlg").classList.remove("on"); dlgState = null; }
+function acceptEchosDialog() { var st = dlgState; closeEchosDialog(); send({ a: "echos", id: st.pick, opt: st.opt }); }
+function showMsg(t) { var m = $("main"); m.innerHTML = ""; m.appendChild(el("div", "msg", t)); }
+
+// ---------------------------------------------------------------- the page: the plugin's tabs and palettes
+function render() {
+    var tabs = allTabs();
+    if (tabIdx >= tabs.length) tabIdx = 0;
+    document.documentElement.lang = pal.lang === "grc" ? "grc" : (pal.lang || "en");
+    $("undo").title = ui("undo"); $("redo").title = ui("redo");
+    var tb = $("tabs"); tb.innerHTML = "";
+    tabs.forEach(function (t, i) {
+        var b = el("button", "tab" + (i === tabIdx ? " on" : ""), t.title);
+        b.onclick = function () { tabIdx = i; store.set("tab", i); render(); window.scrollTo(0, 0); };
+        tb.appendChild(b);
+    });
+    var main = $("main"); main.innerHTML = "";
+    var tab = tabs[tabIdx];
+    if (!tab) return;
+    if (tab.dialog) { var ob = el("button", "act martyria", tab.dialog.ui.open); ob.style.marginBottom = "10px"; ob.onclick = function () { openEchosDialog(tab.dialog); }; main.appendChild(ob); }
+    if (tab.items) { var fm = el("div", "form"); tab.items.forEach(function (x) { var n = formItem(x); if (n) fm.appendChild(n); }); main.appendChild(fm); return; }
+    var acts = el("div", "actions");
+    (tab.actions || []).forEach(function (a) {
+        var b = el("button", "act " + a.what);
+        if (a.glyph) { var cv = el("canvas"); cv.style.width = "34px"; cv.style.height = "36px"; cv.dataset.g = a.icon; cv.dataset.size = 26; cv.dataset.px = 2; cv.dataset.py = 2; b.appendChild(cv); }
+        else if (a.icon) b.appendChild(el("span", "ic", a.icon));
+        if (a.text) b.appendChild(el("span", "", a.text));
+        if (a.tip) b.title = a.tip;
+        tap(b, function () { send({ a: "act", what: a.what }, b); }, a.tip);
+        acts.appendChild(b);
+    });
+    if (acts.childNodes.length) main.appendChild(acts);
+    if (tab.tempo) main.appendChild(tempoBlock(tab.tempo));
+    (tab.sections || []).forEach(function (s) { main.appendChild(section(s)); });
+    redrawAll();
+}
+// 0.1.2.cla: the chronos (ison = …), as in the window's Time tab
+function tempoBlock(t) {
+    var box = el("div", "sec"), f = el("div", "form"); f.style.padding = "10px 12px";
+    f.appendChild(el("div", "lbl b", t.title));
+    f.appendChild(el("div", "lbl dim", t.hint));
+    var row = el("div", "row");
+    t.units.forEach(function (u) {
+        var b = el("button", "tog" + (Math.abs(u.unit - t.pick) < 1e-6 ? " on" : ""), u.label);
+        b.style.fontSize = "20px"; b.style.minWidth = "48px"; b.style.justifyContent = "center";
+        tap(b, function () { t.pick = u.unit; send({ a: "tempoPick", unit: u.unit }, b); box.replaceWith(tempoBlock(t)); });
+        row.appendChild(b);
+    });
+    f.appendChild(row);
+    var pv = el("div", "row"), g = el("span", "glyph", t.ison); g.style.fontSize = "40px";
+    var cur = t.units.filter(function (u) { return Math.abs(u.unit - t.pick) < 1e-6; })[0];
+    pv.appendChild(g); var eq = el("span", "", "= " + (cur ? cur.label : "")); eq.style.fontSize = "24px"; pv.appendChild(eq);
+    f.appendChild(pv);
+    var r2 = el("div", "row"), w = el("button", "btn", t.write);
+    tap(w, function () { send({ a: "tempo", unit: t.pick }, w); });
+    var sh = el("button", "tog" + (t.shown ? " on" : ""));
+    sh.appendChild(el("span", "box", t.shown ? "✓" : "")); sh.appendChild(el("span", "", t.show));
+    tap(sh, function () { t.shown = !t.shown; send({ a: "tempoShow", on: t.shown }, sh); sh.classList.toggle("on"); sh.firstChild.textContent = t.shown ? "✓" : ""; });
+    r2.appendChild(w); r2.appendChild(sh); f.appendChild(r2);
+    box.appendChild(f);
+    return box;
+}
+function section(s) {
+    var box = el("div", "sec");
+    var isClosed = closedSecs[s.key] !== undefined ? closedSecs[s.key] : s.open === false;
+    var h = el("button", "sech");
+    h.appendChild(el("span", "ch", isClosed ? "▸" : "▾"));
+    h.appendChild(el("span", "", s.title));
+    h.onclick = function () { closedSecs[s.key] = !isClosed; store.set("closed", closedSecs); render(); };
+    box.appendChild(h);
+    if (isClosed) return box;
+    var g = el("div", "grid");
+    (s.shown || []).forEach(function (it) { g.appendChild(cell(s, it)); });
+    var open = !!more[s.key];
+    if ((s.hidden || []).length) {
+        var mb = el("button", "cell extra", open ? ui("less") : ui("more"));
+        mb.onclick = function () { more[s.key] = !open; store.set("more", more); render(); };
+        g.appendChild(mb);
+    }
+    if (s.create) {
+        var cb = el("button", "cell extra", ui("create"));
+        cb.onclick = function () {
+            var n = (prompt(ui("createAsk")) || "").trim();
+            if (/^[0-9]{1,3}$/.test(n) && n !== "0") send({ a: "beat", n: n }, cb);
+        };
+        g.appendChild(cb);
+    }
+    if (open && (s.hidden || []).length) {
+        g.appendChild(el("div", "hiddenlbl", ui("more")));
+        s.hidden.forEach(function (it) { g.appendChild(cell(s, it)); });
+    }
+    box.appendChild(g);
+    return box;
+}
+function cell(s, it) {
+    var b = el("button", "cell");
+    var cv = el("canvas");
+    cv.dataset.g = it.g || ""; cv.dataset.size = it.m ? 46 : 30; cv.dataset.sm = it.s ? "1" : "0";
+    if (it.l) cv.dataset.l = it.l;
+    b.appendChild(cv);
+    if (it.s) b.appendChild(el("span", "sm", it.s));
+    if (it.tip) b.title = it.tip;
+    if (it.off) b.disabled = true;
+    tap(b, function () { send({ a: "pal", sec: s.key, id: it.id }, b); }, it.tip);
+    return b;
+}
+// a tap acts; a long press (touch) shows the name instead, as hovering does with a mouse
+function tap(node, fn, tip) {
+    var timer = null, longDone = false;
+    node.addEventListener("pointerdown", function (e) {
+        longDone = false;
+        if (e.pointerType === "mouse" || !tip) return;
+        timer = setTimeout(function () { longDone = true; showTip(tip); }, 520);
+    });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { node.addEventListener(ev, function () { clearTimeout(timer); }); });
+    node.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    node.addEventListener("click", function () { if (longDone) { longDone = false; return; } fn(); });
+}
+var tipTimer = null;
+function showTip(t) { var d = $("tip"); d.textContent = t; d.style.display = "block"; clearTimeout(tipTimer); tipTimer = setTimeout(function () { d.style.display = "none"; }, 3200); }
+$("tip").onclick = function () { this.style.display = "none"; };
+tap($("undo"), function () { send({ a: "act", what: "undo" }, $("undo")); });
+tap($("redo"), function () { send({ a: "act", what: "redo" }, $("redo")); });
+var rsT = null;
+window.addEventListener("resize", function () { clearTimeout(rsT); rsT = setTimeout(redrawAll, 150); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener && matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawAll);
+
+// ---------------------------------------------------------------- start
+var face = new FontFace(FONT, "url(/NeanesBN.otf)");
+face.load().then(function (f) { document.fonts.add(f); fontReady = true; redrawAll(); }).catch(function () { fontReady = true; redrawAll(); });
+showMsg(UI.waitPal);
+poll();
+</script>
+</body>
+</html>
