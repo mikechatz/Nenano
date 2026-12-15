@@ -11,7 +11,7 @@ description: Πώς χρησιμοποιείται το Nenano, το πρόσθ�
 
 <p class="cover-title">Nenano</p>
 <p class="cover-sub">Εγχειρίδιο</p>
-<p class="cover-meta">Έκδοση __VERSION__ · για το MuseScore Studio 4<br>Μιχαήλ Χατζηασεμίδης<br>mikechatz.github.io/Nenano</p>
+<p class="cover-meta">Έκδοση 1.0 · για το MuseScore Studio 4<br>Μιχαήλ Χατζηασεμίδης<br>mikechatz.github.io/Nenano</p>
 </div>
 
 [⬇ Λήψη του εγχειριδίου (PDF)](/manual-el.pdf){.dl-btn target="_blank"}
@@ -67,7 +67,7 @@ description: Πώς χρησιμοποιείται το Nenano, το πρόσθ�
 
 ## Καρτέλα Φθόγγοι {#tones}
 
-<div class="glyph-strip"><span class="eq-label">Μερικοί χαρακτήρες της παλέτας:</span><span class="bz">&#xE000; &#xE001; &#xE004; &#xE040; &#xE021; &#xE001;&#xE0F0; &#xE139;&#xE152;</span></div>
+<div class="glyph-strip"><span class="eq-label">Μερικοί χαρακτήρες της παλέτας:</span><span class="bz-row"><span class="bz">&#xE000;</span><span class="bz">&#xE001;</span><span class="bz">&#xE004;</span><span class="bz">&#xE040;</span><span class="bz">&#xE021;</span><span class="bz">&#xE001;&#xE0F0;</span><span class="bz">&#xE139;&#xE152;</span></span></div>
 
 Οι χαρακτήρες ποσότητος και οι παύσεις, σε ενότητες: **Ἴσον**, **Ἀνιόντες**, **Κατιόντες**, **Παύσεις**, **Γράμματα τοῦ ἰσοκράτου**, **Γράμματα τῆς παραλλαγῆς**. Ο μικρός αριθμός σε κάθε κουτί είναι πόσες φωνές ανεβαίνει ή κατεβαίνει (+1, −2…).
 

@@ -7,7 +7,7 @@ description: Πώς εγκαθίσταται το Nenano, το πρόσθετο 
 
 Χρειάζεστε το **MuseScore Studio 4** (Windows, macOS ή Linux). Το Nenano δεν λειτουργεί στο MuseScore 3.
 
-1. **Κατεβάστε** το `Nenano-__VERSION__.zip` από τη [σελίδα λήψης](__DOWNLOAD__) και αποσυμπιέστε το. Θα πάρετε έναν φάκελο με όνομα `Nenano`.
+1. **Κατεβάστε** το `Nenano-1.0.zip` από τη [σελίδα λήψης](__DOWNLOAD__) και αποσυμπιέστε το. Θα πάρετε έναν φάκελο με όνομα `Nenano`.
 2. **Μετακινήστε τον φάκελο** `Nenano` στον φάκελο πρόσθετων του MuseScore:
    - Windows: `Έγγραφα\MuseScore4\Plugins` (`Documents\MuseScore4\Plugins`)
    - macOS και Linux: `Documents/MuseScore4/Plugins`, στον προσωπικό σας φάκελο
@@ -48,7 +48,7 @@ description: Πώς εγκαθίσταται το Nenano, το πρόσθετο 
 
 ## Βρήκατε κάποιο πρόβλημα; {#report}
 
-Στείλτε μου email στο [__EMAILTEXT__](__EMAIL__). Γράψτε:
+Στείλτε μου email στο [chatziasemidis@gmail.com](mailto:chatziasemidis@gmail.com?subject=Nenano). Γράψτε:
 
 - την έκδοση του MuseScore και το λειτουργικό σύστημα (Windows, macOS, Linux),
 - τι κάνατε, τι περιμένατε και τι έγινε,
