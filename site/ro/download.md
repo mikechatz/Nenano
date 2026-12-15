@@ -4,11 +4,11 @@ title: Descărcare
 
 # Descărcare
 
-**Nenano __VERSION__** pentru **MuseScore Studio 4** pe Windows, macOS și Linux. Nu funcționează în MuseScore 3.
+**Nenano 1.0** pentru **MuseScore Studio 4** pe Windows, macOS și Linux. Nu funcționează în MuseScore 3.
 
-<p><a class="dl-btn" href="__DOWNLOAD__">Descărcați Nenano __VERSION__</a></p>
+<p><a class="dl-btn" href="__DOWNLOAD__">Descărcați Nenano 1.0</a></p>
 
-Pe pagina de descărcare, luați fișierul `Nenano-__VERSION__.zip`. Apoi urmați [instalarea](./guide/install).
+Pe pagina de descărcare, luați fișierul `Nenano-1.0.zip`. Apoi urmați [instalarea](./guide/install).
 
 Versiunile mai vechi și modificările lor: [toate versiunile](__RELEASES__).
 
