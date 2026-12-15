@@ -4,11 +4,11 @@ title: Λήψη
 
 # Λήψη
 
-**Nenano __VERSION__** για το **MuseScore Studio 4** σε Windows, macOS και Linux. Δεν λειτουργεί στο MuseScore 3.
+**Nenano 1.0** για το **MuseScore Studio 4** σε Windows, macOS και Linux. Δεν λειτουργεί στο MuseScore 3.
 
-<p><a class="dl-btn" href="__DOWNLOAD__">Λήψη του Nenano __VERSION__</a></p>
+<p><a class="dl-btn" href="__DOWNLOAD__">Λήψη του Nenano 1.0</a></p>
 
-Στη σελίδα λήψης, πάρτε το αρχείο `Nenano-__VERSION__.zip`. Έπειτα ακολουθήστε την [εγκατάσταση](./guide/install).
+Στη σελίδα λήψης, πάρτε το αρχείο `Nenano-1.0.zip`. Έπειτα ακολουθήστε την [εγκατάσταση](./guide/install).
 
 Παλαιότερες εκδόσεις και οι αλλαγές τους: [όλες οι εκδόσεις](__RELEASES__).
 

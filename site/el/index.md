@@ -15,7 +15,7 @@ hero:
       text: Ξεκινήστε
       link: /el/guide/install
     - theme: alt
-      text: Λήψη __VERSION__
+      text: Λήψη 1.0
       link: __DOWNLOAD__
 features:
   - title: Βυζαντινή και πεντάγραμμο μαζί
