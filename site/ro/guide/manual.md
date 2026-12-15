@@ -11,7 +11,7 @@ description: Cum se folosește Nenano, pluginul de notație bizantină pentru Mu
 
 <p class="cover-title">Nenano</p>
 <p class="cover-sub">Manual</p>
-<p class="cover-meta">Versiunea __VERSION__ · pentru MuseScore Studio 4<br>Michaïl Chatziasemidis<br>mikechatz.github.io/Nenano</p>
+<p class="cover-meta">Versiunea 1.0 · pentru MuseScore Studio 4<br>Michaïl Chatziasemidis<br>mikechatz.github.io/Nenano</p>
 </div>
 
 [⬇ Descărcați manualul (PDF)](/manual-ro.pdf){.dl-btn target="_blank"}
@@ -65,7 +65,7 @@ Fereastra poate fi minimizată cât timp lucrați. Pot fi deschise mai multe fer
 
 ## Fila Sunete {#tones}
 
-<div class="glyph-strip"><span class="eq-label">Câteva semne din paletă:</span><span class="bz">&#xE000; &#xE001; &#xE004; &#xE040; &#xE021; &#xE001;&#xE0F0; &#xE139;&#xE152;</span></div>
+<div class="glyph-strip"><span class="eq-label">Câteva semne din paletă:</span><span class="bz-row"><span class="bz">&#xE000;</span><span class="bz">&#xE001;</span><span class="bz">&#xE004;</span><span class="bz">&#xE040;</span><span class="bz">&#xE021;</span><span class="bz">&#xE001;&#xE0F0;</span><span class="bz">&#xE139;&#xE152;</span></span></div>
 
 Semnele de cantitate și pauzele, pe secțiuni: **Ison**, **Suitoare**, **Coborâtoare**, **Pauze**, **Literele isocratului**, **Literele parallaghiei**. Cifra mică din fiecare căsuță este pasul pe care îl face (+1, −2…).
 

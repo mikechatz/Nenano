@@ -11,7 +11,7 @@ Funcționează, dar sunt încă în probă. Folosiți-le și spuneți-mi cum se 
 
 - **Numai bizantin** (fila **Instrumente**): ascunde portativul, vopsește notele în alb și le lasă să sune; se văd doar semnele bizantine.
 - **Atracțiile fiecărui glas** (fila **Setări**): fiecare acționează doar când este bifată; la început este activă doar atracția lui Zo.
-- **Paleta pe telefon** (fila **Paletă la distanță**): nouă în __VERSION__.
+- **Paleta pe telefon** (fila **Paletă la distanță**): nouă în 1.0.
 
 ## Probleme cunoscute {#known}
 
@@ -24,4 +24,4 @@ Funcționează, dar sunt încă în probă. Folosiți-le și spuneți-mi cum se 
 
 ## Ați găsit o problemă? {#report}
 
-Scrieți-mi la [__EMAILTEXT__](__EMAIL__) cu versiunea MuseScore și sistemul de operare, ce ați făcut și ce s-a întâmplat, și o captură sau partitura, dacă puteți.
+Scrieți-mi la [chatziasemidis@gmail.com](mailto:chatziasemidis@gmail.com?subject=Nenano) cu versiunea MuseScore și sistemul de operare, ce ați făcut și ce s-a întâmplat, și o captură sau partitura, dacă puteți.
