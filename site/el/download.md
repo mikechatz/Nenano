@@ -4,9 +4,9 @@ title: Λήψη
 
 # Λήψη
 
-**Nenano 1.0** για το **MuseScore Studio 4** σε Windows, macOS και Linux. Δεν λειτουργεί στο MuseScore 3.
+**Νενανώ 1.0** για το **MuseScore Studio 4** σε Windows, macOS και Linux. Δεν λειτουργεί στο MuseScore 3.
 
-<p><a class="dl-btn" href="__DOWNLOAD__">Λήψη του Nenano 1.0</a></p>
+<p><a class="dl-btn" href="__DOWNLOAD__">Λήψη του Νενανώ 1.0</a></p>
 
 Στη σελίδα λήψης, πάρτε το αρχείο `Nenano-1.0.zip`. Έπειτα ακολουθήστε την [εγκατάσταση](./guide/install).
 
@@ -16,4 +16,4 @@ title: Λήψη
 
 Άλλες γλώσσες: [English](/manual-en.pdf){target="_blank"} · [Ἀρχαία ἑλληνική](/manual-grc.pdf){target="_blank"} · [Română](/manual-ro.pdf){target="_blank"}
 
-Το Nenano είναι ελεύθερο λογισμικό με την άδεια GPL-3.0. Η γραμματοσειρά του, Neanes BN, προέρχεται από το [Neanes](https://neanes.github.io/neanes/) του Daniel G. Arthur, του οποίου οι χαρακτήρες προέρχονται από τη γραμματοσειρά «EZ» Byzantine Music Font Package της Ιεράς Μονής Αγίου Αντωνίου.
+Το Νενανώ είναι ελεύθερο λογισμικό με την άδεια GPL-3.0. Η γραμματοσειρά του, Neanes BN, προέρχεται από το [Neanes](https://neanes.github.io/neanes/) του Daniel G. Arthur, του οποίου οι χαρακτήρες προέρχονται από τη γραμματοσειρά «EZ» Byzantine Music Font Package της Ιεράς Μονής Αγίου Αντωνίου.
