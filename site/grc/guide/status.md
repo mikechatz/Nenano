@@ -24,4 +24,4 @@ description: Τί ἔτι πειραματικόν ἐστιν ἐν τῷ Nenan
 
 ## Εὗρές τι πρόβλημα; {#report}
 
-Πέμψον μοι ἐπιστολὴν εἰς τὸ [chatziasemidis@gmail.com](mailto:chatziasemidis@gmail.com?subject=Nenano) μετὰ τῆς ἐκδόσεως τοῦ MuseScore καὶ τοῦ λειτουργικοῦ συστήματος, τί ἐποίησας καὶ τί ἐγένετο, καὶ εἰκόνα ἢ τὴν παρτιτούραν εἰ δυνατόν.
+Γράψον μοι διὰ τῆς σελίδος [Ἐπικοινωνία](../contact#report).
