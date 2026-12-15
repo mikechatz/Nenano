@@ -6,7 +6,7 @@ description: Nenano is a free, AI-assisted MuseScore Studio 4 plugin that writes
 hero:
   name: Nenano
   text: Byzantine notation in MuseScore
-  tagline: Write in neumes and the staff follows; write on the staff and the neumes follow. Free, for MuseScore Studio 4. An AI-assisted project (AI-enabled development), conceived and directed by <a href="https://michailchatzias.com" target="_blank">Michaïl Chatziasemidis</a>, who sets its musical rules and tests it.
+  tagline: A MuseScore Studio 4 plugin that writes Byzantine and staff notation together. Free and open source. Created by <a href="https://michailchatzias.com" target="_blank">Michaïl Chatziasemidis</a> with AI coding assistants.
   image:
     src: /icon-512.png
     alt: Nenano
