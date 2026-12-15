@@ -4,9 +4,9 @@ title: Λῆψις
 
 # Λῆψις
 
-**Nenano 1.0** τῷ **MuseScore Studio 4** ἐν Windows, macOS καὶ Linux. Ἐν τῷ MuseScore 3 οὐ λειτουργεῖ.
+**Νενανῶ 1.0** τῷ **MuseScore Studio 4** ἐν Windows, macOS καὶ Linux. Ἐν τῷ MuseScore 3 οὐ λειτουργεῖ.
 
-<p><a class="dl-btn" href="__DOWNLOAD__">Λῆψις τοῦ Nenano 1.0</a></p>
+<p><a class="dl-btn" href="__DOWNLOAD__">Λῆψις τοῦ Νενανῶ 1.0</a></p>
 
 Ἐν τῇ σελίδι τῆς λήψεως λάβε τὸ ἀρχεῖον `Nenano-1.0.zip`· εἶτα ἀκολούθει τῇ [ἐγκαταστάσει](./guide/install).
 
@@ -16,4 +16,4 @@ title: Λῆψις
 
 Ἄλλαι γλῶσσαι· [English](/manual-en.pdf){target="_blank"} · [Νέα Ελληνικά](/manual-el.pdf){target="_blank"} · [Română](/manual-ro.pdf){target="_blank"}
 
-Τὸ Nenano ἐλεύθερον λογισμικόν ἐστιν ὑπὸ τὴν ἄδειαν GPL-3.0. Ἡ γραμματοσειρὰ αὐτοῦ, Neanes BN, ἐκ τοῦ [Neanes](https://neanes.github.io/neanes/) τοῦ Daniel G. Arthur πεποίηται, οὗ οἱ χαρακτῆρες ἐκ τῆς γραμματοσειρᾶς «EZ» Byzantine Music Font Package τῆς Ἱερᾶς Μονῆς τοῦ Ἁγίου Ἀντωνίου.
+Τὸ Νενανῶ ἐλεύθερον λογισμικόν ἐστιν ὑπὸ τὴν ἄδειαν GPL-3.0. Ἡ γραμματοσειρὰ αὐτοῦ, Neanes BN, ἐκ τοῦ [Neanes](https://neanes.github.io/neanes/) τοῦ Daniel G. Arthur πεποίηται, οὗ οἱ χαρακτῆρες ἐκ τῆς γραμματοσειρᾶς «EZ» Byzantine Music Font Package τῆς Ἱερᾶς Μονῆς τοῦ Ἁγίου Ἀντωνίου.
