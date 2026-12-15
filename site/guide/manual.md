@@ -11,7 +11,7 @@ description: How to use Nenano, the Byzantine notation plugin for MuseScore Stud
 
 <p class="cover-title">Nenano</p>
 <p class="cover-sub">Manual</p>
-<p class="cover-meta">Version __VERSION__ · for MuseScore Studio 4<br>Michaïl Chatziasemidis<br>mikechatz.github.io/Nenano</p>
+<p class="cover-meta">Version 1.0 · for MuseScore Studio 4<br>Michaïl Chatziasemidis<br>mikechatz.github.io/Nenano</p>
 </div>
 
 [⬇ Download the manual (PDF)](/manual-en.pdf){.dl-btn target="_blank"}
@@ -65,7 +65,7 @@ The window may be minimised while you work. Several windows can be open at once;
 
 ## Tab Tones {#tones}
 
-<div class="glyph-strip"><span class="eq-label">Some characters of the palette:</span><span class="bz">&#xE000; &#xE001; &#xE004; &#xE040; &#xE021; &#xE001;&#xE0F0; &#xE139;&#xE152;</span></div>
+<div class="glyph-strip"><span class="eq-label">Some characters of the palette:</span><span class="bz-row"><span class="bz">&#xE000;</span><span class="bz">&#xE001;</span><span class="bz">&#xE004;</span><span class="bz">&#xE040;</span><span class="bz">&#xE021;</span><span class="bz">&#xE001;&#xE0F0;</span><span class="bz">&#xE139;&#xE152;</span></span></div>
 
 The characters of pitch (ποσότητος) and the rests, in sections: **Ison**, **Ascending**, **Descending**, **Rests**, **Letters of the isokrates**, **Letters of the parallagi**. The small figure in each cell is the step it moves (+1, −2…).
 

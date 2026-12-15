@@ -7,7 +7,7 @@ description: How to install Nenano, the Byzantine notation plugin, in MuseScore 
 
 You need **MuseScore Studio 4** (Windows, macOS or Linux). Nenano does not work in MuseScore 3.
 
-1. **Download** `Nenano-__VERSION__.zip` from the [download page](__DOWNLOAD__) and unzip it. You get a folder named `Nenano`.
+1. **Download** `Nenano-1.0.zip` from the [download page](__DOWNLOAD__) and unzip it. You get a folder named `Nenano`.
 2. **Move the folder** `Nenano` into MuseScore's plugin folder:
    - Windows: `Documents\MuseScore4\Plugins`
    - macOS and Linux: `Documents/MuseScore4/Plugins`, in your home folder
@@ -48,7 +48,7 @@ On the phone, **Add to Home Screen** keeps the palette as an app. Keep the Nenan
 
 ## Found a problem? {#report}
 
-Email me at [__EMAILTEXT__](__EMAIL__). Please say:
+Email me at [chatziasemidis@gmail.com](mailto:chatziasemidis@gmail.com?subject=Nenano). Please say:
 
 - your MuseScore version and operating system (Windows, macOS, Linux),
 - what you did, what you expected and what happened instead,

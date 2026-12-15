@@ -11,7 +11,7 @@ These work, but are still being tried. Use them and tell me how they behave.
 
 - **Byzantine only** (tab Instruments): hides the staff, paints the notes white and lets them keep playing; only the Byzantine characters show.
 - **The attractions (ἕλξεις) of each echos** (tab Settings): each one acts only when ticked; only the attraction of Zo is on at the start.
-- **The phone palette** (tab Remote palette): new in __VERSION__.
+- **The phone palette** (tab Remote palette): new in 1.0.
 
 ## Known issues {#known}
 
@@ -24,4 +24,4 @@ These work, but are still being tried. Use them and tell me how they behave.
 
 ## Found a problem? {#report}
 
-Email me at [__EMAILTEXT__](__EMAIL__) with your MuseScore version and operating system, what you did and what happened, and a screenshot or the score if you can.
+Email me at [chatziasemidis@gmail.com](mailto:chatziasemidis@gmail.com?subject=Nenano) with your MuseScore version and operating system, what you did and what happened, and a screenshot or the score if you can.
