@@ -16,16 +16,16 @@ const TEXT: Record<string, string> = { '__VERSION__': VERSION, '__EMAILTEXT__': 
 
 // labels of each language
 const L = {
-  en: { pdf: 'Manual (PDF)', who: 'Michaïl Chatziasemidis', guide: 'Guide', install: 'Install', manual: 'Manual', status: 'Experimental and known issues', download: 'Download', changelog: 'Changelog',
+  en: { contact: 'Contact', pdf: 'Manual (PDF)', who: 'Michaïl Chatziasemidis', guide: 'Guide', install: 'Install', manual: 'Manual', status: 'Experimental and known issues', download: 'Download', changelog: 'Changelog',
         outline: 'On this page', prev: 'Previous', next: 'Next', lang: 'Language', theme: 'Appearance', top: 'Return to top', menu: 'Menu',
         search: 'Search', footer: 'Free software under the GPL-3.0 licence.' },
-  el: { pdf: 'Εγχειρίδιο (PDF)', who: 'Μιχαήλ Χατζηασεμίδης', guide: 'Οδηγός', install: 'Εγκατάσταση', manual: 'Εγχειρίδιο', status: 'Πειραματικά και γνωστά προβλήματα', download: 'Λήψη', changelog: 'Αλλαγές',
+  el: { contact: 'Επικοινωνία', pdf: 'Εγχειρίδιο (PDF)', who: 'Μιχαήλ Χατζηασεμίδης', guide: 'Οδηγός', install: 'Εγκατάσταση', manual: 'Εγχειρίδιο', status: 'Πειραματικά και γνωστά προβλήματα', download: 'Λήψη', changelog: 'Αλλαγές',
         outline: 'Σε αυτή τη σελίδα', prev: 'Προηγούμενη', next: 'Επόμενη', lang: 'Γλώσσα', theme: 'Εμφάνιση', top: 'Επιστροφή στην αρχή', menu: 'Μενού',
         search: 'Αναζήτηση', footer: 'Ελεύθερο λογισμικό με την άδεια GPL-3.0.' },
-  grc: { pdf: 'Ἐγχειρίδιον (PDF)', who: 'Μιχαὴλ Χατζηασεμίδης', guide: 'Ὁδηγός', install: 'Ἐγκατάστασις', manual: 'Ἐγχειρίδιον', status: 'Πειραματικὰ καὶ γνωστὰ προβλήματα', download: 'Λῆψις', changelog: 'Μεταβολαί',
+  grc: { contact: 'Ἐπικοινωνία', pdf: 'Ἐγχειρίδιον (PDF)', who: 'Μιχαὴλ Χατζηασεμίδης', guide: 'Ὁδηγός', install: 'Ἐγκατάστασις', manual: 'Ἐγχειρίδιον', status: 'Πειραματικὰ καὶ γνωστὰ προβλήματα', download: 'Λῆψις', changelog: 'Μεταβολαί',
          outline: 'Ἐν τῇδε τῇ σελίδι', prev: 'Προτέρα', next: 'Ἑξῆς', lang: 'Γλῶσσα', theme: 'Ὄψις', top: 'Εἰς τὴν ἀρχήν', menu: 'Κατάλογος',
          search: 'Ζήτησις', footer: 'Ἐλεύθερον λογισμικὸν ὑπὸ τὴν ἄδειαν GPL-3.0.' },
-  ro: { pdf: 'Manual (PDF)', who: 'Michaïl Chatziasemidis', guide: 'Ghid', install: 'Instalare', manual: 'Manual', status: 'Experimental și probleme cunoscute', download: 'Descărcare', changelog: 'Modificări',
+  ro: { contact: 'Contact', pdf: 'Manual (PDF)', who: 'Michaïl Chatziasemidis', guide: 'Ghid', install: 'Instalare', manual: 'Manual', status: 'Experimental și probleme cunoscute', download: 'Descărcare', changelog: 'Modificări',
         outline: 'Pe această pagină', prev: 'Anterior', next: 'Următor', lang: 'Limbă', theme: 'Aspect', top: 'Înapoi sus', menu: 'Meniu',
         search: 'Căutare', footer: 'Software liber sub licența GPL-3.0.' },
 }
@@ -37,6 +37,7 @@ function theme(code: 'en' | 'el' | 'grc' | 'ro') {
       { text: t.download, link: `${p}download` },
       { text: t.pdf, link: `${SITE}manual-${code}.pdf`, target: '_blank' },
       { text: t.changelog, link: LINKS.__RELEASES__ },
+      { text: t.contact, link: `${p}contact` },
     ],
     sidebar: { [`${p}guide/`]: [{ text: t.guide, items: [
       { text: t.install, link: `${p}guide/install` },
