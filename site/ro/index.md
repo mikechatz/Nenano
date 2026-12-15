@@ -6,7 +6,7 @@ description: Nenano este un plugin gratuit pentru MuseScore Studio 4, realizat c
 hero:
   name: Nenano
   text: Notație bizantină în MuseScore
-  tagline: Scrieți cu semne psaltice și portativul urmează; scrieți pe portativ și semnele urmează. Gratuit, pentru MuseScore Studio 4. Un proiect realizat cu ajutorul inteligenței artificiale, conceput și condus de <a href="https://michailchatzias.com" target="_blank">Michaïl Chatziasemidis</a>, care îi stabilește regulile muzicale și îl testează.
+  tagline: Un plugin pentru MuseScore Studio 4 care scrie împreună notația psaltică și notația pe portativ. Gratuit și cu sursă deschisă. Creat de <a href="https://michailchatzias.com" target="_blank">Michaïl Chatziasemidis</a> cu ajutorul asistenților de programare cu inteligență artificială.
   image:
     src: /icon-512.png
     alt: Nenano
