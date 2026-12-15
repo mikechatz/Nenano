@@ -38,6 +38,6 @@ This repository does not accept contributions.
 
 Copyright © 2026 [Michaïl Chatziasemidis](https://michailchatzias.com). Nenano is free software under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
 
-Its font, Neanes BN, is built from [Neanes](https://neanes.github.io/neanes/) by Daniel G. Arthur (GPL-3.0), whose glyphs come from the "EZ" Byzantine Music Font Package of St Anthony's Greek Orthodox Monastery. The scales and rules follow Chrysanthos's New Method and Efthymiadis's *Ἡ Ὀκτάηχος*.
+Its font, Neanes BN, is built from [Neanes](https://neanes.github.io/neanes/) by Daniel G. Arthur (GPL-3.0), whose glyphs come from the "EZ" Byzantine Music Font Package of St Anthony's Greek Orthodox Monastery. The scales and rules follow Chrysanthos's New Method and Efthymiadis's *Μαθήματα βυζαντινής εκκλησιαστικής μουσικής*.
 
 The site is in `site/` (VitePress, published by GitHub Actions); the plugin is in `Nenano/`.
