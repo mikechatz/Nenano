@@ -30,7 +30,8 @@
 .bz { font-family: 'Neanes BN'; font-size: 2.2em; line-height: 1; vertical-align: middle; }
 .glyph-eq, .glyph-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin: 18px 0; padding: 14px 20px;
   border-radius: 12px; background: var(--vp-c-bg-soft); border-left: 4px solid var(--vp-c-brand-1); font-size: 18px; }
-.glyph-strip .bz { letter-spacing: 0.35em; }
+.glyph-strip { padding-bottom: 34px; }
+.bz-row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 0.7em; }
 .eq-label { font-size: 14px; color: var(--vp-c-text-2); }
 /* screenshots */
 .figure { margin: 18px 0 26px; }
