@@ -74,6 +74,8 @@ export default defineConfig({
             if (tk.type === 'link_open') { const h = tk.attrGet('href'); if (h && LINKS[h]) tk.attrSet('href', LINKS[h]); else if (h && /^\/manual-[a-z]+\.pdf$/.test(h)) tk.attrSet('href', `/${NAME}${h}`); }
             if ((tk.type === 'text' || tk.type === 'code_inline' || tk.type === 'html_inline' || tk.type === 'html_block') && tk.content)
               for (const k in TEXT) tk.content = tk.content.split(k).join(TEXT[k]);
+            if ((tk.type === 'html_inline' || tk.type === 'html_block') && tk.content)
+              for (const k in LINKS) tk.content = tk.content.split(`"${k}"`).join(`"${LINKS[k]}"`);
             if (tk.children) walk(tk.children);
           }
         }
