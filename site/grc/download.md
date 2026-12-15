@@ -4,11 +4,11 @@ title: Λῆψις
 
 # Λῆψις
 
-**Nenano __VERSION__** τῷ **MuseScore Studio 4** ἐν Windows, macOS καὶ Linux. Ἐν τῷ MuseScore 3 οὐ λειτουργεῖ.
+**Nenano 1.0** τῷ **MuseScore Studio 4** ἐν Windows, macOS καὶ Linux. Ἐν τῷ MuseScore 3 οὐ λειτουργεῖ.
 
-<p><a class="dl-btn" href="__DOWNLOAD__">Λῆψις τοῦ Nenano __VERSION__</a></p>
+<p><a class="dl-btn" href="__DOWNLOAD__">Λῆψις τοῦ Nenano 1.0</a></p>
 
-Ἐν τῇ σελίδι τῆς λήψεως λάβε τὸ ἀρχεῖον `Nenano-__VERSION__.zip`· εἶτα ἀκολούθει τῇ [ἐγκαταστάσει](./guide/install).
+Ἐν τῇ σελίδι τῆς λήψεως λάβε τὸ ἀρχεῖον `Nenano-1.0.zip`· εἶτα ἀκολούθει τῇ [ἐγκαταστάσει](./guide/install).
 
 Αἱ προτέραι ἐκδόσεις καὶ αἱ μεταβολαὶ αὐτῶν: [πᾶσαι αἱ ἐκδόσεις](__RELEASES__).
 
