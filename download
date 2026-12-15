@@ -1,0 +1,7 @@
+site/node_modules/
+site/.vitepress/dist/
+site/.vitepress/cache/
+__pycache__/
+byz-settings.json
+byz-beatcounts.json
+byz-remote*.json
