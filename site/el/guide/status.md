@@ -24,4 +24,4 @@ description: Τι είναι ακόμη πειραματικό στο Nenano κ�
 
 ## Βρήκατε κάποιο πρόβλημα; {#report}
 
-Στείλτε μου email στο [chatziasemidis@gmail.com](mailto:chatziasemidis@gmail.com?subject=Nenano) με την έκδοση του MuseScore και το λειτουργικό σύστημα, τι κάνατε και τι έγινε, και ένα στιγμιότυπο ή την παρτιτούρα αν μπορείτε.
+Γράψτε μου μέσω της σελίδας [Επικοινωνία](../contact#report).
