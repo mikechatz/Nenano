@@ -2,7 +2,7 @@
 
 # Nenano
 
-**A MuseScore Studio 4 plugin that writes Byzantine and staff notation together. Free and open source. Created by [Michaïl Chatziasemidis](https://michailchatzias.com) with AI coding assistance.**
+**A MuseScore Studio 4 plugin that writes Byzantine and staff notation together. Free and open source. Created by [Michaïl Chatziasemidis](https://michailchatzias.com) with AI coding assistants.**
 
 **Website, manual and download: https://mikechatz.github.io/Nenano/**
 
