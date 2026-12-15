@@ -1,6 +1,6 @@
 ---
 title: Εγκατάσταση
-description: Πώς εγκαθίσταται το Nenano, το πρόσθετο βυζαντινής σημειογραφίας, στο MuseScore Studio 4 σε Windows, macOS και Linux, και η προαιρετική παλέτα στο κινητό.
+description: Πώς εγκαθίσταται το Nenano, το πρόσθετο Βυζαντινής Παρασημαντικής, στο MuseScore Studio 4 σε Windows, macOS και Linux, και η προαιρετική παλέτα στο κινητό.
 ---
 
 # Εγκατάσταση
