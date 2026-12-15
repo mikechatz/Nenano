@@ -7,7 +7,7 @@ from playwright.async_api import async_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:4173/Nenano/"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site", "public")
 LANGS = {"en": "guide/manual", "el": "el/guide/manual", "grc": "grc/guide/manual", "ro": "ro/guide/manual"}
-TITLE = {"en": "Nenano — Manual", "el": "Nenano — Εγχειρίδιο", "grc": "Nenano — Ἐγχειρίδιον", "ro": "Nenano — Manual"}
+TITLE = {"en": "Nenano — Manual", "el": "Νενανώ — Εγχειρίδιο", "grc": "Νενανῶ — Ἐγχειρίδιον", "ro": "Nenano — Manual"}
 async def main():
     async with async_playwright() as p:
         kw = {"executable_path": os.environ["CHROME"]} if os.environ.get("CHROME") else {}
