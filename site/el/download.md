@@ -4,11 +4,11 @@ title: Λήψη
 
 # Λήψη
 
-**Νενανώ 1.0** για το **MuseScore Studio 4** σε Windows, macOS και Linux. Δεν λειτουργεί στο MuseScore 3.
+**Νενανώ 1.0.1** για το **MuseScore Studio 4** σε Windows, macOS και Linux. Δεν λειτουργεί στο MuseScore 3.
 
-<p><a class="dl-btn" href="__DOWNLOAD__">Λήψη του Νενανώ 1.0</a></p>
+<p><a class="dl-btn" href="__DOWNLOAD__">Λήψη του Νενανώ 1.0.1</a></p>
 
-Στη σελίδα λήψης, πάρτε το αρχείο `Nenano-1.0.zip`. Έπειτα ακολουθήστε την [εγκατάσταση](./guide/install).
+Στη σελίδα λήψης, πάρτε το αρχείο `Nenano-1.0.1.zip`. Έπειτα ακολουθήστε την [εγκατάσταση](./guide/install).
 
 Παλαιότερες εκδόσεις και οι αλλαγές τους: [όλες οι εκδόσεις](__RELEASES__).
 
