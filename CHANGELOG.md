@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2026-12
+
+- A chronos (ison = …) written right after the initial martyria is kept when the first character is written.
+- Ison = ♩ for every text, unless its own chronos says otherwise; the beat choice in Settings is gone.
+
 ## 1.0 — 2026-12
 
 First public release.

@@ -20,7 +20,7 @@
 
 You need **MuseScore Studio 4** (Windows, macOS or Linux); Nenano does not work in MuseScore 3.
 
-1. Download `Nenano-1.0.zip` from [Releases](../../releases/latest) and unzip it.
+1. Download `Nenano-1.0.1.zip` from [Releases](../../releases/latest) and unzip it.
 2. Move the folder `Nenano` into `Documents/MuseScore4/Plugins`.
 3. Install the font `NeanesBN.otf` from that folder, then restart MuseScore.
 4. In MuseScore: **Plugins → Manage plugins → Nenano → Enable**.
