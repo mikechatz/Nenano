@@ -1679,7 +1679,12 @@ function fromStaff(items, o) {
     if (o.inputEnd === undefined || o.inputEnd === null) {
         while (src.length && src[src.length - 1].rest) src.pop();     // the empty rest of the staff
     }
-    if (!src.length) return { elements: [], groups: [], warnings: [], pending: false, L: L };
+    if (!src.length) {                                       // 0.1.4.cla: no characters yet: the tempo indications are kept in the text
+        var els0 = [];
+        if (o.beatBaseAt !== undefined && o.beatBaseAt !== null) els0.push({ elementType: "Tempo", unit: o.beatUnit || 4, base: true, _staffTick: o.beatBaseAt });
+        for (var b0 = 0; b0 < BC.length; b0++) els0.push({ elementType: "Tempo", unit: BC[b0].beatUnit, _staffTick: BC[b0].tick, _free: true });
+        return { elements: els0, groups: [], warnings: [], pending: false, L: L };
+    }
 
     // 2. the beat grid comes from MuseScore's measures; a pickup measure is aligned to its end
     var meas = o.measures && o.measures.length ? o.measures : [{ tick: 0, ticks: 1e9, nominal: 1e9 }];

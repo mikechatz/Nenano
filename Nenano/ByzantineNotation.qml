@@ -122,8 +122,8 @@ MuseScore {
     property string lastPlaceTrack: ""
     property var paUndo: null                                    // the last change of Πα: { pre, post, old, now } (undo/redo follow it)
     property alias tabIndex: tabs.currentIndex
-    readonly property string versionText: "1.0"                // the release (Mike): the build is buildText
-    readonly property string buildText: "0.1.3.cla"
+    readonly property string versionText: "1.0.1"                // the release (Mike): the build is buildText
+    readonly property string buildText: "0.1.4.cla"
 
     // ---- language: English (default), Greek (grc) or a table in lang.js (Romanian, …)
     function loc(en, grc) { return Engine.tx(en, grc, cfg.lang); }              // English, Greek, or a table in lang.js
@@ -222,7 +222,7 @@ MuseScore {
         c.rewindToTick(tick);
         return c;
     }
-    function beatTicks() { return Math.round(division * 4 / (cfg.beatUnit || 4)); }
+    function beatTicks() { return Math.round(division * 4 / 4); }
     // 0.0.13.cla: the beat in ticks at a tick of the active text (after the tempo indication before it)
     function beatTicksAt(t) {
         var r = view && view.read ? view.read : null;
@@ -231,7 +231,7 @@ MuseScore {
         for (var q = 0; q < tl.length; q++) if (tl[q].tick > r.t0 && tl[q].tick <= t) u = tl[q].unit;
         return unitTicks(u);
     }
-    function tempoBase(read) { var t = (read.tempi || []).filter(function (x) { return x.tick === read.t0; }); return t.length ? t[0].unit : (cfg.beatUnit || 4); }
+    function tempoBase(read) { var t = (read.tempi || []).filter(function (x) { return x.tick === read.t0; }); return t.length ? t[0].unit : 4; }
     // ---------------------------------------------------------------- 0.0.13.cla: tempo indications (ἴσον = …)
     // A tempo indication says which staff value one beat of the Byzantine text is, from the character it stands before
     // on (the first one: the whole text). It is a staff text of ours, shown or hidden (Time tab), so undo and redo
@@ -256,24 +256,24 @@ MuseScore {
     }
     function tempoLabel(unit) { return tempoOf(unit).label; }
     // the beat in ticks for a unit (the base when none)
-    function unitTicks(u) { return Math.round(division * 4 / (u || cfg.beatUnit || 4)); }
+    function unitTicks(u) { return Math.round(division * 4 / (u || 4)); }
     // the unit in effect at element index q of els (the base unit when no indication before it)
     function unitAtIdx(els, q) { var u = baseUnit(); for (var k = 0; k <= q && k < els.length; k++) if (els[k].elementType === "Tempo") u = els[k].unit; return u; }
     function baseUnit() {
         var m = view && view.merged ? view.merged : [];
         for (var k = 0; k < m.length; k++) { if (m[k].elementType === "Tempo" && m[k].base) return m[k].unit; if (m[k].elementType === "Note") break; }
-        return cfg.beatUnit || 4;
+        return 4;
     }
     // note number → unit, for writePlan
     function unitByN(els) {
-        var out = {}, n = 0, u = cfg.beatUnit || 4;
+        var out = {}, n = 0, u = 4;
         for (var k = 0; k < els.length; k++) {
             if (els[k].elementType === "Tempo") u = els[k].unit;
             else if (els[k].elementType === "Note") { n++; out[n] = u; }
         }
         return out;
     }
-    function baseOf(els) { for (var k = 0; k < els.length; k++) { if (els[k].elementType === "Tempo") return els[k].unit; if (els[k].elementType === "Note") break; } return cfg.beatUnit || 4; }
+    function baseOf(els) { for (var k = 0; k < els.length; k++) { if (els[k].elementType === "Tempo") return els[k].unit; if (els[k].elementType === "Note") break; } return 4; }
     // write the tempo indications of els (after the notes are written): at the head of the character each stands before
     function placeTempi(i, els, heads, t0, T0) {
         var c = cursorAt(i, T0), guard = 0, old = [];
@@ -307,7 +307,7 @@ MuseScore {
     function elxOn() { var l = Engine.elxeisList(), o = {}; for (var i = 0; i < l.length; i++) { var v = cfg["elx_" + l[i].id]; o[l[i].id] = v === undefined ? l[i].on : !!v; } return o; }
     function defaults() {
         return {
-            paMidi: 62, paTpc: 16, microtones: true, beatUnit: 4, accStyle: "gould", dottedGorgon: "chrysanthos",
+            paMidi: 62, paTpc: 16, microtones: true, accStyle: "gould", dottedGorgon: "chrysanthos",
             petastiRead: "beat", articulations: false, slurs: false, autoWindow: true, echosKeepsNeumes: true,
             paletteInserts: true, keysToScore: true, paletteNoteInput: true, v0091: true, v01002: true, palette: null, palOpen: null, zoReach: "belowDi", zoMoria: -4, keMoria: -2, echosElxeis: true, showTempo: true, lang: "en", theme: "auto",
             fthoraSuggest: "ask", fthoraBelow: false, winW: 0, winH: 0, autoFillRests: false, optFthorai: false, afterWrite: "text",
@@ -4323,7 +4323,7 @@ MuseScore {
         if (!act || !view) { say(false, loc("No Byzantine staff selected", "Οὐδὲν βυζαντινὸν πεντάγραμμον ἐπιλελεγμένον")); return; }
         var read = readStaff(act), t0 = read.t0, list = [];
         var base = (read.tempi || []).filter(function (x) { return x.tick === t0; });
-        list.push({ tick: t0, unit: base.length ? base[0].unit : (cfg.beatUnit || 4), written: base.length > 0 });
+        list.push({ tick: t0, unit: base.length ? base[0].unit : 4, written: base.length > 0 });
         (read.tempi || []).forEach(function (x) { if (x.tick !== t0) list.push({ tick: x.tick, unit: x.unit, written: true }); });
         list.sort(function (a, b) { return a.tick - b.tick; });
         for (var q = 0; q < list.length; q++) {
@@ -5138,8 +5138,6 @@ MuseScore {
                         currentIndex: ["wyschnegradsky", "gould", "none"].indexOf(plugin.cfg.accStyle)
                         onActivated: plugin.setCfg("accStyle", ["wyschnegradsky", "gould", "none"][currentIndex])
                     }
-                    Label { Layout.fillWidth: true; Layout.minimumWidth: 80; wrapMode: Text.WordWrap; text: plugin.loc("Chronos for a text with no tempo indication (one beat =; to change a text's, use tab Time)", "Ὁ χρόνος κειμένου ἄνευ ἐνδείξεως (εἷς χρόνος =· ἡ τοῦ κειμένου ἀλλάσσεται ἐν τῷ «Χρόνος»)") }
-                    LocCombo { objectName: "beatBox"; model: 3; names: [plugin.loc("crotchet ♩", "τέταρτον ♩"), plugin.loc("quaver ♪", "ὄγδοον ♪"), plugin.loc("minim", "ἥμισυ")]; currentIndex: [4, 8, 2].indexOf(plugin.cfg.beatUnit); onActivated: plugin.setCfg("beatUnit", [4, 8, 2][currentIndex]) }
                     Label { Layout.fillWidth: true; Layout.minimumWidth: 80; wrapMode: Text.WordWrap; text: plugin.loc("Dotted gorgon", "Γοργὸν μετὰ στιγμῆς") }
                     LocCombo {
                         Layout.preferredWidth: 330; Layout.minimumWidth: 180; Layout.maximumWidth: 330; Layout.fillWidth: true

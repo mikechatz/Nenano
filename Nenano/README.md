@@ -1,4 +1,4 @@
-# Nenano 1.0
+# Nenano 1.0.1
 
 Byzantine music notation (the New Method, 72 moria) and staff notation side by side in MuseScore Studio 4, each following the other as you write.
 
