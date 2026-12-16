@@ -11,7 +11,7 @@ description: How to use Nenano, the Byzantine notation plugin for MuseScore Stud
 
 <p class="cover-title">Nenano</p>
 <p class="cover-sub">Manual</p>
-<p class="cover-meta">Version 1.0 · for MuseScore Studio 4<br>Michaïl Chatziasemidis<br>mikechatz.github.io/Nenano</p>
+<p class="cover-meta">Version 1.0.1 · for MuseScore Studio 4<br>Michaïl Chatziasemidis<br>mikechatz.github.io/Nenano</p>
 </div>
 
 [⬇ Download the manual (PDF)](/manual-en.pdf){.dl-btn target="_blank"}
@@ -212,7 +212,6 @@ Use your phone, tablet or another computer on the same Wi-Fi as a palette. Press
 
 - **Language** of the window: English, Ancient Greek or Romanian. **Window colours**: as MuseScore, light or dark.
 - **Microtones**: the 72-moria pitches. **Microtonal accidentals on the staff**: exact (Wyschnegradsky), indicative arrows (Gould), or none (the pitch is still exact; only the sign is left out).
-- **Chronos for a text with no tempo indication**: the default of the chronos above.
 - **Dotted gorgon**: ¾ + ¼ as Chrysanthos, or as Neanes.
 - **A tie on the staff is written with the hyphen**: below or above.
 - **Attractions (ἕλξεις)**: the attraction of Zo and how far it reaches, its moria, the Ke of the Legetos, and the attractions of each echos, each on only when ticked.
