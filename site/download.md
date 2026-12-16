@@ -4,11 +4,11 @@ title: Download
 
 # Download
 
-**Nenano 1.0** for **MuseScore Studio 4** on Windows, macOS and Linux. It does not work in MuseScore 3.
+**Nenano 1.0.1** for **MuseScore Studio 4** on Windows, macOS and Linux. It does not work in MuseScore 3.
 
-<p><a class="dl-btn" href="__DOWNLOAD__">Download Nenano 1.0</a></p>
+<p><a class="dl-btn" href="__DOWNLOAD__">Download Nenano 1.0.1</a></p>
 
-On the download page, take the file `Nenano-1.0.zip`. Then follow the [installation](./guide/install).
+On the download page, take the file `Nenano-1.0.1.zip`. Then follow the [installation](./guide/install).
 
 Older versions and the list of changes: [all releases](__RELEASES__).
 
