@@ -7,7 +7,7 @@ description: Cum se instalează Nenano, pluginul de notație bizantină, în Mus
 
 Aveți nevoie de **MuseScore Studio 4** (Windows, macOS sau Linux). Nenano nu funcționează în MuseScore 3.
 
-1. **Descărcați** `Nenano-1.0.zip` de pe [pagina de descărcare](__DOWNLOAD__) și dezarhivați-l. Obțineți un folder numit `Nenano`.
+1. **Descărcați** `Nenano-1.0.1.zip` de pe [pagina de descărcare](__DOWNLOAD__) și dezarhivați-l. Obțineți un folder numit `Nenano`.
 2. **Mutați folderul** `Nenano` în folderul de pluginuri al MuseScore:
    - Windows: `Documents\MuseScore4\Plugins`
    - macOS și Linux: `Documents/MuseScore4/Plugins`, în folderul personal

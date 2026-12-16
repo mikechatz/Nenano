@@ -11,7 +11,7 @@ description: Cum se folosește Nenano, pluginul de notație bizantină pentru Mu
 
 <p class="cover-title">Nenano</p>
 <p class="cover-sub">Manual</p>
-<p class="cover-meta">Versiunea 1.0 · pentru MuseScore Studio 4<br>Michaïl Chatziasemidis<br>mikechatz.github.io/Nenano</p>
+<p class="cover-meta">Versiunea 1.0.1 · pentru MuseScore Studio 4<br>Michaïl Chatziasemidis<br>mikechatz.github.io/Nenano</p>
 </div>
 
 [⬇ Descărcați manualul (PDF)](/manual-ro.pdf){.dl-btn target="_blank"}
@@ -212,7 +212,6 @@ Folosiți telefonul, tableta sau alt calculator din aceeași rețea Wi-Fi ca pal
 
 - **Limba** ferestrei: engleză, greacă veche sau română. **Culorile ferestrei**: ca MuseScore, deschise sau închise.
 - **Microtonuri**: înălțimile celor 72 de moria. **Alterații microtonale pe portativ**: exacte (Wyschnegradsky), săgeți orientative (Gould) sau niciuna (înălțimea rămâne exactă; lipsește doar semnul).
-- **Hronosul pentru un text fără indicație**: valoarea implicită a hronosului de mai sus.
 - **Gorgon cu punct**: ¾ + ¼ după Hrisant, sau ca în Neanes.
 - **Legătura pe portativ se scrie cu cratima**: dedesubt sau deasupra.
 - **Atracții**: atracția lui Zo și până unde ajunge, moria ei, Ke din leghetos și atracțiile fiecărui glas, fiecare activă doar când este bifată.
