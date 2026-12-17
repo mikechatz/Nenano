@@ -15,7 +15,7 @@ hero:
       text: Începeți
       link: /ro/guide/install
     - theme: alt
-      text: Descărcare 1.0.1
+      text: Descărcare 1.0.2
       link: __DOWNLOAD__
 features:
   - title: Semne psaltice și portativ împreună

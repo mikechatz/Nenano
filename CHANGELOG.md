@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2 — 2026-12
+
+- Petasti combinations keep their intended duration ratios when followed by a gorgon, while preserving their Byzantine spelling and slur when it still matches the staff.
+- Palette digorgon and trigorgon input now fits the full affected note group as triplets or quadruplets.
+- Suggestions for a running-elaphron figure also offer hyporoe with gorgon, with separate previews.
+
+
 ## 1.0.1 — 2026-12
 
 - A chronos (ison = …) written right after the initial martyria is kept when the first character is written.

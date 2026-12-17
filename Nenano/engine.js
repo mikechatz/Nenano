@@ -795,6 +795,13 @@ function baseText(mk, opts, l) {
 }
 
 function isPetasti(neume) { return neume.indexOf("Petasti") === 0; }
+function petastiParts(beats, timeMark) {
+    var extra = timeMark ? (T.time.time_neume_extra_beats[timeMark] || 0) : 0;
+    // A lengthening sign leaves the two-note ornament at two eighths; all added time belongs to its final note.
+    // Without one, the πεταστή keeps its 1:1:2 ratio, scaled to the duration left after a following γοργόν.
+    if (extra > 0) return [0.5, 0.5, Math.max(0, beats - 1)];
+    return [beats / 4, beats / 4, beats / 2];
+}
 
 // ------------------------------------------------------------------ render to a staff plan
 function render(d, options) {
@@ -816,13 +823,10 @@ function render(d, options) {
                     : ((genusAt(ast, nvv) === "SoftChromatic" && mod(nvv, 7) === 0) ? PA_ATTRACTION : 0);
             var tgt = atomPitch(a, opts);
             var nbr = pitchFromMoria(nb, baseAt(ast, nb) + att, paOpts(a, opts));
-            if (a.beats <= 1) {
-                events.push({ n: nt.n, beats: a.beats, pitch: tgt, graces: [tgt, nbr], figure: "petasti-grace" });
-            } else {
-                events.push({ n: nt.n, beats: 0.5, pitch: tgt, figure: "petasti-start", slurToNext: true });
-                events.push({ n: nt.n, beats: 0.5, pitch: nbr, figure: "petasti-mid", slurToNext: true });
-                events.push({ n: nt.n, beats: a.beats - 1, pitch: tgt, figure: "petasti-end" });
-            }
+            var pp = petastiParts(a.beats, nt.marks && nt.marks.time);
+            events.push({ n: nt.n, beats: pp[0], pitch: tgt, figure: "petasti-start", slurToNext: true });
+            events.push({ n: nt.n, beats: pp[1], pitch: nbr, figure: "petasti-mid", slurToNext: pp[2] > 1e-6 });
+            if (pp[2] > 1e-6) events.push({ n: nt.n, beats: pp[2], pitch: tgt, figure: "petasti-end" });
         } else {
             for (k = 0; k < nt.atomCount; k++) {
                 var at = d.atoms[nt.atomStart + k];
@@ -1479,9 +1483,10 @@ function renderLinear(d, options) {
             var nbr = pitchFromMoria(nb, baseAt(ast, nb) + att, paOpts(a, opts));
             // on Ζω both Ζω of the figure take the ἕλξις when the line goes on down after the πεταστή
             if (a.attraction) tgt.attracted = true;
-            events.push({ n: nt.n, beats: a.beats / 4, pitch: tgt, figure: "petasti", slurToNext: true });
-            events.push({ n: nt.n, beats: a.beats / 4, pitch: nbr, figure: "petasti", slurToNext: true });
-            events.push({ n: nt.n, beats: a.beats / 2, pitch: tgt, figure: "petasti" });
+            var pp = petastiParts(a.beats, nt.marks && nt.marks.time);
+            events.push({ n: nt.n, beats: pp[0], pitch: tgt, figure: "petasti", slurToNext: true });
+            events.push({ n: nt.n, beats: pp[1], pitch: nbr, figure: "petasti", slurToNext: pp[2] > 1e-6 });
+            if (pp[2] > 1e-6) events.push({ n: nt.n, beats: pp[2], pitch: tgt, figure: "petasti" });
         } else {
             for (k = 0; k < nt.atomCount; k++) {
                 var at = d.atoms[nt.atomStart + k];
@@ -1563,6 +1568,44 @@ function gorgonSubs(kind, reading) {
     var r = DOTTED_GORGON[reading || "chrysanthos"];
     if (r && r[base]) return r[base].slice();
     return (T.time.gorgon_subtractions[kind] || []).slice();
+}
+// The element span whose durations a palette γοργόν changes. Keep this in step with derive()'s
+// carrier atom selection, including composite neumes whose sign is anchored on a later atom.
+function gorgonCoverage(elements, elementIndex, kind, dopts) {
+    if (!elements || elementIndex < 0 || elementIndex >= elements.length) return null;
+    var e = elements[elementIndex];
+    if (!e || e.elementType !== "Note") return null;
+    var nu = NEUME[e.quantitativeNeume];
+    if (!nu || !nu.spread || !nu.spread.length) return null;
+    var implicit = !kind && IMPLICIT_GORGON[e.quantitativeNeume] !== undefined;
+    if (!kind) kind = e.gorgonNeume || (implicit ? "Gorgon_Top" : null);
+    if (!kind || (!implicit && !takesDividing(e.quantitativeNeume))) return null;
+    if (kind === "Gorgon") kind = "Gorgon_Top";
+    var subs = gorgonSubs(kind, (dopts && dopts.dottedGorgon) || "chrysanthos");
+    if (!subs.length) return null;
+    var impl = IMPLICIT_GORGON[e.quantitativeNeume];
+    var argonLike = /^(Argon|Hemiolion|Diargon)/.test(kind);
+    var ga = REPLACES_IMPLICIT[e.quantitativeNeume] ? impl : (argonLike ? 0 : (GORGON_ATOM[e.quantitativeNeume] || 0));
+    if (ga === undefined) ga = 0;
+    var anchor = Math.min(ga, nu.spread.length - 1);
+    var d = derive(elements, dopts), noteNo = 0, target = null, rawByNote = {};
+    for (var i = 0; i < elements.length; i++) {
+        if (elements[i].elementType !== "Note" || !NEUME[elements[i].quantitativeNeume]) continue;
+        noteNo++;
+        rawByNote[noteNo] = i;
+        if (i === elementIndex) target = noteNo;
+    }
+    if (!target) return null;
+    var dn = null;
+    for (i = 0; i < d.notes.length; i++) if (d.notes[i].n === target) { dn = d.notes[i]; break; }
+    if (!dn || !dn.atomCount) return null;
+    var c = dn.atomStart + Math.min(anchor, dn.atomCount - 1) - 1;
+    if (c < 0) { subs.shift(); c = 0; }
+    var count = Math.min(subs.length, d.atoms.length - c);
+    if (count <= 0) return null;
+    var firstN = d.atoms[c].n, lastN = d.atoms[c + count - 1].n;
+    if (rawByNote[firstN] === undefined || rawByNote[lastN] === undefined) return null;
+    return { start: rawByNote[firstN], end: rawByNote[lastN], firstAtom: c, lastAtom: c + count - 1 };
 }
 // Signs that divide ONE beat among 2–4 notes; member 0 is the note sounding when the beat starts,
 // member 1 carries the sign. Dotted τρίγοργα are quintuplets (Unicode TN20) and are left out.
@@ -1732,12 +1775,15 @@ function fromStaff(items, o) {
         }
     }
 
-    // 4. the πεταστή figure: target, upper neighbour, target in 1:1:2, starting on a beat, 1–4 beats long.
-    //    It is read as one πεταστή when the score already spells it so (its neume on the first note), or when the
-    //    three notes were typed on the staff (the last one has no character of its own yet) and their size fits
+    // 4. the πεταστή figure: target, upper neighbour, target. New figures are inferred from a 1:1:2 ratio,
+    //    starting on a beat and 1–4 beats long. An existing πεταστή is grouped at any supported written length;
+    //    mergeSpelling() keeps that spelling only if deriving it gives back the staff's exact notes and durations.
+    //    Otherwise, the three notes typed on the staff are grouped only when their size fits
     //    the setting: "beat" = one beat (♬♬♪), "any" = 1 to 4 beats, "off" = never. Notes written as separate
     //    characters (from the palette, or kept from the score) stay separate characters.
     var petMode = o.petastiRead || (o.petastiFigure === false ? "off" : "beat");
+    var maxPetastiBeats = 1;
+    for (var te in T.time.time_neume_extra_beats) maxPetastiBeats = Math.max(maxPetastiBeats, 1 + (T.time.time_neume_extra_beats[te] || 0));
     var prov = o.provisional || {};                          // ticks whose character the plugin wrote while the beat was not full (0.0.12.6.cla)
     {
         var out4 = [];
@@ -1748,8 +1794,10 @@ function fromStaff(items, o) {
                 var tot = a.ticks + b.ticks + c.ticks;
                 var nb = tot / Lat(a.tick);
                 var aPet = !!(a.exNeume && isPetasti(a.exNeume) && NEUME[a.exNeume] && NEUME[a.exNeume].spread.length === 1);
+                var durationFits = aPet ? (nb > 0 && nb <= maxPetastiBeats + 1e-6)
+                                        : (nb === Math.round(nb) && nb >= 1 && nb <= 4 && a.ticks * 4 === tot && b.ticks * 4 === tot && c.ticks * 2 === tot);
                 var typed = petMode === "any" || (petMode === "beat" && nb === 1);
-                if (nb === Math.round(nb) && nb >= 1 && nb <= 4 && a.ticks * 4 === tot && b.ticks * 4 === tot && c.ticks * 2 === tot &&
+                if (durationFits &&
                     diaOf(c.midi, c.tpc) === diaOf(a.midi, a.tpc) && Math.abs(c.midi - a.midi) <= 1 && diaOf(b.midi, b.tpc) === diaOf(a.midi, a.tpc) + 1 &&
                     grid(a.tick).B === a.tick && !b.lyric && !c.lyric && Math.abs((b.midi - a.midi)) <= 2 &&
                     !c.byz && (aPet || (typed && (!a.byz || (prov[a.tick] && (!b.byz || prov[b.tick]))))) && !secBetween(a.tick, c.tick)) {
@@ -2703,7 +2751,9 @@ function markRunning(list) {
     for (var q = 0; q + 1 < list.length; q++) {
         if (!runningPair(list[q], list[q + 1])) continue;
         list[q]._runAlt = list[q + 1]._staff.tick;
-        list[q]._alts = (list[q]._alts || []).concat(["RunningElaphron"]);
+        list[q]._alts = list[q]._alts || [];
+        if (list[q]._alts.indexOf("RunningElaphron") < 0) list[q]._alts.push("RunningElaphron");
+        if (list[q]._alts.indexOf("Hyporoe") < 0) list[q]._alts.push("Hyporoe");
     }
     return list;
 }
@@ -2718,6 +2768,14 @@ function runningFrom(a, b, next) {
     if (a.koronis || b.koronis) m.koronis = true;
     var keys = ["_staff", "_role", "_parts", "_atomTicks"];
     for (var k = 0; k < keys.length; k++) if (a[keys[k]] !== undefined) m[keys[k]] = a[keys[k]];
+    return m;
+}
+// The same two-note duration can also be written as ὑπορροή with a γοργόν.
+function hyporoeFromRunning(a, b, next) {
+    var m = runningFrom(a, b, next), g = a.gorgonNeume || "Gorgon_Top";
+    m.quantitativeNeume = "Hyporoe";
+    if (g === "Gorgon_Bottom" && !gorgonBelowAllowed("Hyporoe")) g = "Gorgon_Top";
+    m.gorgonNeume = g;
     return m;
 }
 // 0.0.13.1.cla (Mike): when a character you wrote no longer fits the staff (its length changed, a note near it was

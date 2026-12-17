@@ -7,7 +7,7 @@ description: Πῶς ἐγκαθίσταται τὸ Νενανῶ, τὸ πρό
 
 Χρῄζεις τοῦ **MuseScore Studio 4** (Windows, macOS ἢ Linux). Ἐν τῷ MuseScore 3 τὸ Νενανῶ οὐ λειτουργεῖ.
 
-1. **Κατέβασον** τὸ `Nenano-1.0.1.zip` ἐκ τῆς [σελίδος τῆς λήψεως](__DOWNLOAD__) καὶ ἀποσυμπίεσον αὐτό. Λαμβάνεις φάκελον ὀνόματι `Nenano`.
+1. **Κατέβασον** τὸ `Nenano-1.0.2.zip` ἐκ τῆς [σελίδος τῆς λήψεως](__DOWNLOAD__) καὶ ἀποσυμπίεσον αὐτό. Λαμβάνεις φάκελον ὀνόματι `Nenano`.
 2. **Μετάθες τὸν φάκελον** `Nenano` εἰς τὸν φάκελον τῶν προσθέτων τοῦ MuseScore:
    - Windows: `Documents\MuseScore4\Plugins`
    - macOS καὶ Linux: `Documents/MuseScore4/Plugins`, ἐν τῷ ἰδίῳ φακέλῳ

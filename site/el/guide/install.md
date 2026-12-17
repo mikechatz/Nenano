@@ -7,7 +7,7 @@ description: Πώς εγκαθίσταται το Νενανώ, το πρόσθ�
 
 Χρειάζεστε το **MuseScore Studio 4** (Windows, macOS ή Linux). Το Νενανώ δεν λειτουργεί στο MuseScore 3.
 
-1. **Κατεβάστε** το `Nenano-1.0.1.zip` από τη [σελίδα λήψης](__DOWNLOAD__) και αποσυμπιέστε το. Θα πάρετε έναν φάκελο με όνομα `Nenano`.
+1. **Κατεβάστε** το `Nenano-1.0.2.zip` από τη [σελίδα λήψης](__DOWNLOAD__) και αποσυμπιέστε το. Θα πάρετε έναν φάκελο με όνομα `Nenano`.
 2. **Μετακινήστε τον φάκελο** `Nenano` στον φάκελο πρόσθετων του MuseScore:
    - Windows: `Έγγραφα\MuseScore4\Plugins` (`Documents\MuseScore4\Plugins`)
    - macOS και Linux: `Documents/MuseScore4/Plugins`, στον προσωπικό σας φάκελο

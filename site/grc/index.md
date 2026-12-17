@@ -15,7 +15,7 @@ hero:
       text: Ἀρχή
       link: /grc/guide/install
     - theme: alt
-      text: Λῆψις 1.0.1
+      text: Λῆψις 1.0.2
       link: __DOWNLOAD__
 features:
   - title: Παρασημαντικὴ καὶ πεντάγραμμον ὁμοῦ

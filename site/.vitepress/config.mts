@@ -4,7 +4,7 @@ import { defineConfig } from 'vitepress'
 const REPO = process.env.GITHUB_REPOSITORY || 'mikechatz/Nenano'
 const NAME = REPO.split('/')[1]
 const SITE = `https://${REPO.split('/')[0].toLowerCase()}.github.io/${NAME}/`
-const VERSION = '1.0.1'
+const VERSION = '1.0.2'
 const EMAIL = 'chatziasemidis@gmail.com'
 const LINKS: Record<string, string> = {
   '__DOWNLOAD__': `https://github.com/${REPO}/releases/latest`,

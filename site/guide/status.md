@@ -24,4 +24,4 @@ These work, but are still being tried. Use them and tell me how they behave.
 
 ## Found a problem? {#report}
 
-Write to me through the [Contact](../contact#report) page.
+Email me at [chatziasemidis@gmail.com](mailto:chatziasemidis@gmail.com?subject=Nenano) with your MuseScore version and operating system, what you did and what happened, and a screenshot or the score if you can.

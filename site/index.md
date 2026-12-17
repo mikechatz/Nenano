@@ -15,7 +15,7 @@ hero:
       text: Get started
       link: /guide/install
     - theme: alt
-      text: Download 1.0.1
+      text: Download 1.0.2
       link: __DOWNLOAD__
 features:
   - title: Neumes and staff together

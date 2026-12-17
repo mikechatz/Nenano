@@ -24,4 +24,4 @@ Funcționează, dar sunt încă în probă. Folosiți-le și spuneți-mi cum se 
 
 ## Ați găsit o problemă? {#report}
 
-Scrieți-mi prin pagina [Contact](../contact#report).
+Scrieți-mi la [chatziasemidis@gmail.com](mailto:chatziasemidis@gmail.com?subject=Nenano) cu versiunea MuseScore și sistemul de operare, ce ați făcut și ce s-a întâmplat, și o captură sau partitura, dacă puteți.

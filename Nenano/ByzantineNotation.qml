@@ -1,4 +1,4 @@
-// Byzantine Notation for MuseScore Studio 4.6+ — 0.0.13.cla (not yet beta)
+// Byzantine Notation for MuseScore Studio 4.6+ — 0.1.5.gpt (candidate 1.0.2)
 // Licence: GPL-3.0-only. Tables and font from Neanes (https://github.com/neanes/neanes, GPL-3.0-only).
 //
 // One live connection between the staff and the Byzantine text, no modes:
@@ -19,7 +19,7 @@ import "engine.js" as Engine
 MuseScore {
     id: plugin
     title: "Nenano"
-    description: "Nenano 1.0 (build 0.1.3.cla): Byzantine neumes and staff notation kept in step, live, in both directions."
+    description: "Nenano 1.0.2 (build 0.1.5.gpt): Byzantine neumes and staff notation kept in step, live, in both directions."
     version: "1.0"
     thumbnailName: "nenano.png"
     categoryCode: "composing-arranging-tools"
@@ -122,8 +122,8 @@ MuseScore {
     property string lastPlaceTrack: ""
     property var paUndo: null                                    // the last change of Πα: { pre, post, old, now } (undo/redo follow it)
     property alias tabIndex: tabs.currentIndex
-    readonly property string versionText: "1.0.1"                // the release (Mike): the build is buildText
-    readonly property string buildText: "0.1.4.cla"
+    readonly property string versionText: "1.0.2"                // release candidate; the build is buildText
+    readonly property string buildText: "0.1.5.gpt"
 
     // ---- language: English (default), Greek (grc) or a table in lang.js (Romanian, …)
     function loc(en, grc) { return Engine.tx(en, grc, cfg.lang); }              // English, Greek, or a table in lang.js
@@ -1265,7 +1265,7 @@ MuseScore {
             if (e.fthora) tip.push(Engine.fthoraName(e.fthora, cfg.lang) + (fi ? ": " + Engine.fthoraEffect(fi, cfg.lang) : ""));
             if (e._provisional) tip.push(loc("provisional: the beat is not full yet", "προσωρινόν· ὁ χρόνος οὔπω πεπλήρωται"));
             for (var q = 0; q < notes.length; q++) tip.push(notes[q]);
-            if (e._alts && e._alts.length) tip.push("———  " + loc("also possible: ", "δυνατὰ καὶ ταῦτα· ") + e._alts.map(function (x) { return Engine.label(x); }).join(", "));
+            if (e._alts && e._alts.length) tip.push("———  " + loc("also possible: ", "δυνατὰ καὶ ταῦτα· ") + e._alts.map(function (x) { return Engine.label(x) + (x === "Hyporoe" ? loc(" with gorgon", " μετὰ γοργοῦ") : ""); }).join(", "));
             c.tip = tip.join("\n");
             out.push(c);
         }
@@ -1278,8 +1278,7 @@ MuseScore {
         considerFthora(comp);
         considerRunning(comp);
     }
-    // 0.0.12.7.cla: a συνεχὲς ἐλαφρόν suggested where an ἀπόστροφος with a γοργόν is followed by an ἀπόστροφος.
-    // "Write it" writes it (one undo step); "No" keeps the two ἀπόστροφοι and that pair is not suggested again.
+    // A συνεχὲς ἐλαφρόν and a ὑπορροή with γοργόν can express the same staff durations.
     property var runAsk: null
     function runSkip(i) { var sc = staffCfg(i); return (sc && sc.runNo) ? sc.runNo : []; }
     function considerRunning(comp) {
@@ -1292,20 +1291,29 @@ MuseScore {
             var key = e._staff.tick + ":" + e._runAlt;
             if (skip.indexOf(key) >= 0) continue;
             var n = charNoAt(comp, e._staff.tick);
+            var g = e.gorgonNeume || "Gorgon_Top";
+            if (g === "Gorgon_Bottom" && !Engine.gorgonBelowAllowed("Hyporoe")) g = "Gorgon_Top";
             runAsk = { staff: act, tick: e._staff.tick, key: key, n: n,
-                       text: loc("Characters " + n + " and " + (n + 1) + " (an apostrophos with a gorgon and an apostrophos) can be written as one syneches elaphron.",
-                                 "Οἱ χαρακτῆρες " + n + " καὶ " + (n + 1) + " (ἀπόστροφος μετὰ γοργοῦ καὶ ἀπόστροφος) γράφονται καὶ ὡς ἓν συνεχὲς ἐλαφρόν.") };
+                       text: loc("Characters " + n + " and " + (n + 1) + " have the same staff durations when written as either one syneches elaphron or a hyporoe with a gorgon.",
+                                 "Οἱ χαρακτῆρες " + n + " καὶ " + (n + 1) + " ἔχουν τοὺς αὐτοὺς χρόνους ἐν τῷ πενταγράμμῳ, ἐὰν γραφῶσιν ἢ ὡς ἓν συνεχὲς ἐλαφρὸν ἢ ὡς ὑπορροὴ μετὰ γοργοῦ."),
+                       alternatives: [
+                           { id: "RunningElaphron", gorgon: "", label: loc("Syneches elaphron", "Συνεχὲς ἐλαφρόν") },
+                           { id: "Hyporoe", gorgon: g, label: loc("Hyporoe with gorgon", "Ὑπορροὴ μετὰ γοργοῦ") }
+                       ] };
             return;
         }
     }
-    function acceptRunning() {
+    function acceptRunning(neume) {
         var a = runAsk;
         if (!a || busy || a.staff !== act) return;
-        edit("syneches elaphron", function (els) {
+        var choice = neume === "Hyporoe" ? "Hyporoe" : "RunningElaphron";
+        edit(choice === "Hyporoe" ? "hyporoe with gorgon" : "syneches elaphron", function (els) {
             for (var q = 0; q + 1 < els.length; q++) {
                 if (els[q].elementType !== "Note" || !els[q]._staff || els[q]._staff.tick !== a.tick) continue;
                 if (!Engine.runningPair(els[q], els[q + 1])) return null;
-                els.splice(q, 2, Engine.runningFrom(els[q], els[q + 1], els[q + 2]));
+                var repl = choice === "Hyporoe" ? Engine.hyporoeFromRunning(els[q], els[q + 1], els[q + 2])
+                                                  : Engine.runningFrom(els[q], els[q + 1], els[q + 2]);
+                els.splice(q, 2, repl);
                 return { els: els, from: q, select: q };
             }
             return null;
@@ -2862,6 +2870,7 @@ MuseScore {
             if (qs.length > 1) { qs = [qs[0]]; ks = [qs[0]]; firstOnly = true; }
             var T = null, q, e, v;
             for (var i = 0; i < Engine.TIME_MARKS.length; i++) if (Engine.TIME_MARKS[i].key === key) T = Engine.TIME_MARKS[i];
+            var gOld = Engine.gorgonCoverage(els, qs[0], null, dopts());
             function want(e2, q3) {
                 if (T.field === "timeNeume") return (key === "Klasma" || (key === "Klasma_Bottom" && !Engine.klasmaBelowAllowed(e2.quantitativeNeume))) ? Engine.klasmaFor(e2.quantitativeNeume) : key;
                 // 0.0.13.3.cla (Mike): the γοργόν goes where you chose it: the upper button above, the lower one below
@@ -2878,10 +2887,22 @@ MuseScore {
                 if (T.field === "gorgonNeume" && !Engine.takesDividing(e.quantitativeNeume)) { delete e.gorgonNeume; continue; }   // 0.0.12.7.cla
                 if (all) delete e[T.field]; else e[T.field] = want(e, qs[q]);
             }
-            // 0.0.13.cla: nothing after them moves: a sign that adds time writes over what follows, one that takes time away leaves rests
+            // A γοργόν-family sign can divide time across the carrier and several following notes. Include its full
+            // old and new span so fitting preserves the score's later positions (including an incoming implicit γοργόν).
             var a = qs[0];
             for (var pq = qs[0] - 1; pq >= 0; pq--) { if (els[pq].elementType === "ModeKey") break; if (els[pq].elementType === "Note") { if (els[pq]._staff) a = pq; break; } }
-            var b = qs[qs.length - 1], n0 = els.length, f = fitTime(els, a, b);
+            var b = qs[qs.length - 1], gNew = Engine.gorgonCoverage(els, qs[0], null, dopts()), gc;
+            function includeGorgon(cov) { if (cov) { a = Math.min(a, cov.start); b = Math.max(b, cov.end); } }
+            includeGorgon(gOld);
+            includeGorgon(gNew);
+            for (var gi = qs[0] + 1; gi < els.length; gi++) {
+                if (els[gi].elementType === "ModeKey") break;
+                if (els[gi].elementType !== "Note") continue;
+                gc = Engine.gorgonCoverage(els, gi, null, dopts());
+                if (gc && gc.start <= qs[0] && gc.end >= qs[0]) includeGorgon(gc);
+                break;
+            }
+            var n0 = els.length, f = fitTime(els, a, b);
             var r = { els: els, from: a, select: ks[0], selectTo: ks[ks.length - 1], count: qs.length };
             if (f && f.kept && cfg.afterWrite === "staff") r.span = { start: f.start, end: f.end, only: true };
             return r;
@@ -4564,24 +4585,55 @@ MuseScore {
             }
         }
 
-        // 0.0.12.7.cla: a συνεχὲς ἐλαφρόν suggested
+        // Equivalent running-elaphron and hyporoe-with-gorgon spellings, shown with their own previews
         Rectangle {
             objectName: "runAskBar"
             Layout.fillWidth: true
             visible: plugin.runAsk !== null
-            implicitHeight: runRow.implicitHeight + 10
+            Layout.minimumHeight: runContent.implicitHeight + 10
+            implicitHeight: runContent.implicitHeight + 10
             radius: 4
             color: Qt.rgba(plugin.cAccent.r, plugin.cAccent.g, plugin.cAccent.b, 0.14)
             border.color: plugin.cAccent
-            RowLayout {
-                id: runRow
+            ColumnLayout {
+                id: runContent
                 anchors.fill: parent
                 anchors.margins: 5
-                spacing: 6
-                MarkGlyph { Layout.preferredWidth: 44; Layout.preferredHeight: 30; glyph: Engine.glyphOf("QuantitativeNeume", "RunningElaphron"); family: neanesFont.name; size: 40; color: plugin.cText }
+                spacing: 4
                 Label { Layout.fillWidth: true; text: plugin.runAsk ? plugin.runAsk.text : ""; wrapMode: Text.WordWrap }
-                Button { focusPolicy: Qt.NoFocus; text: plugin.loc("Write it", "Γράψον"); highlighted: true; onClicked: plugin.acceptRunning() }
-                Button { focusPolicy: Qt.NoFocus; text: plugin.loc("No", "Οὔ"); onClicked: plugin.declineRunning() }
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 6
+                    Text {
+                        Layout.preferredWidth: 74; Layout.minimumWidth: 74
+                        Layout.preferredHeight: 46; Layout.minimumHeight: 46
+                        text: Engine.neumeText({ elementType: "Note", quantitativeNeume: "RunningElaphron" })
+                        font.family: neanesFont.name; font.pixelSize: 42; color: plugin.cText; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
+                    }
+                    Label { Layout.fillWidth: true; text: plugin.loc("Syneches elaphron", "Συνεχὲς ἐλαφρόν"); wrapMode: Text.WordWrap }
+                    Button { focusPolicy: Qt.NoFocus; text: plugin.loc("Write it", "Γράψον"); highlighted: true; onClicked: plugin.acceptRunning("RunningElaphron") }
+                }
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 6
+                    Text {
+                        Layout.preferredWidth: 74; Layout.minimumWidth: 74
+                        Layout.preferredHeight: 46; Layout.minimumHeight: 46
+                        text: Engine.neumeText({
+                            elementType: "Note", quantitativeNeume: "Hyporoe",
+                            gorgonNeume: plugin.runAsk && plugin.runAsk.alternatives && plugin.runAsk.alternatives.length > 1
+                                          ? plugin.runAsk.alternatives[1].gorgon : "Gorgon_Top"
+                        })
+                        font.family: neanesFont.name; font.pixelSize: 42; color: plugin.cText; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
+                    }
+                    Label { Layout.fillWidth: true; text: plugin.loc("Hyporoe with gorgon", "Ὑπορροὴ μετὰ γοργοῦ"); wrapMode: Text.WordWrap }
+                    Button { focusPolicy: Qt.NoFocus; text: plugin.loc("Write it", "Γράψον"); onClicked: plugin.acceptRunning("Hyporoe") }
+                }
+                RowLayout {
+                    Layout.fillWidth: true
+                    Item { Layout.fillWidth: true }
+                    Button { focusPolicy: Qt.NoFocus; text: plugin.loc("No", "Οὔ"); onClicked: plugin.declineRunning() }
+                }
             }
         }
 
