@@ -11,7 +11,7 @@ description: Cum se folosește Nenano, pluginul de notație bizantină pentru Mu
 
 <p class="cover-title">Nenano</p>
 <p class="cover-sub">Manual</p>
-<p class="cover-meta">Versiunea 1.0.1 · pentru MuseScore Studio 4<br>Michaïl Chatziasemidis<br>mikechatz.github.io/Nenano</p>
+<p class="cover-meta">Versiunea 1.0.2 · pentru MuseScore Studio 4<br>Michaïl Chatziasemidis<br>mikechatz.github.io/Nenano</p>
 </div>
 
 [⬇ Descărcați manualul (PDF)](/manual-ro.pdf){.dl-btn target="_blank"}

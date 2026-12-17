@@ -11,7 +11,7 @@ description: How to use Nenano, the Byzantine notation plugin for MuseScore Stud
 
 <p class="cover-title">Nenano</p>
 <p class="cover-sub">Manual</p>
-<p class="cover-meta">Version 1.0.1 · for MuseScore Studio 4<br>Michaïl Chatziasemidis<br>mikechatz.github.io/Nenano</p>
+<p class="cover-meta">Version 1.0.2 · for MuseScore Studio 4<br>Michaïl Chatziasemidis<br>mikechatz.github.io/Nenano</p>
 </div>
 
 [⬇ Download the manual (PDF)](/manual-en.pdf){.dl-btn target="_blank"}

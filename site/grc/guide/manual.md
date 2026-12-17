@@ -11,7 +11,7 @@ description: Πῶς χρῆται τὸ Νενανῶ, τὸ πρόσθετον
 
 <p class="cover-title">Νενανῶ</p>
 <p class="cover-sub">Ἐγχειρίδιον</p>
-<p class="cover-meta">Ἔκδοσις 1.0.1 · τῷ MuseScore Studio 4<br>Μιχαὴλ Χατζηασεμίδης<br>mikechatz.github.io/Nenano</p>
+<p class="cover-meta">Ἔκδοσις 1.0.2 · τῷ MuseScore Studio 4<br>Μιχαὴλ Χατζηασεμίδης<br>mikechatz.github.io/Nenano</p>
 </div>
 
 [⬇ Λῆψις τοῦ ἐγχειριδίου (PDF)](/manual-grc.pdf){.dl-btn target="_blank"}

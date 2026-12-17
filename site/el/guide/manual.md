@@ -11,7 +11,7 @@ description: Πώς χρησιμοποιείται το Νενανώ, το πρ�
 
 <p class="cover-title">Νενανώ</p>
 <p class="cover-sub">Εγχειρίδιο</p>
-<p class="cover-meta">Έκδοση 1.0.1 · για το MuseScore Studio 4<br>Μιχαήλ Χατζηασεμίδης<br>mikechatz.github.io/Nenano</p>
+<p class="cover-meta">Έκδοση 1.0.2 · για το MuseScore Studio 4<br>Μιχαήλ Χατζηασεμίδης<br>mikechatz.github.io/Nenano</p>
 </div>
 
 [⬇ Λήψη του εγχειριδίου (PDF)](/manual-el.pdf){.dl-btn target="_blank"}
